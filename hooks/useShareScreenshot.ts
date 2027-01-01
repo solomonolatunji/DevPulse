@@ -1,12 +1,12 @@
 import { telemetryService } from '@/services';
 import { toast } from '@/utilities';
 import * as Sharing from 'expo-sharing';
-import { useCallback, useRef } from 'react';
+import { ComponentRef, useCallback, useRef } from 'react';
 import { View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 export const useShareScreenshot = () => {
-  const shareCardRef = useRef<View>(null);
+  const shareCardRef = useRef<ComponentRef<typeof View>>(null);
 
   const handleShare = useCallback(async () => {
     try {

@@ -61,7 +61,7 @@
       "expo-sharing",
       "expo-web-browser",
       [
-        "voltra",
+        "@use-voltra/ios-client",
         {
           "groupIdentifier": "group.com.techx.devpulse",
           "enablePushNotifications": true,
@@ -79,22 +79,24 @@
               ],
               "initialStatePath": "./widgets/initial-state.ios.tsx"
             }
-          ],
-          "android": {
-            "widgets": [
-              {
-                "id": "devpulse_widget",
-                "name": "DevPulse Widget",
-                "displayName": "DevPulse Stats",
-                "description": "Stay updated with DevPulse activities",
-                "targetCellWidth": 2,
-                "targetCellHeight": 2,
-                "widgetCategory": "home_screen|keyguard",
-                "initialStatePath": "./widgets/initial-state.android.tsx",
-                "previewImage": "./assets/widgets/devpulse-preview.png"
-              }
-            ]
-          }
+          ]
+        }
+      ],
+      [
+        "@use-voltra/android-client",
+        {
+          "widgets": [
+            {
+              "id": "devpulse_widget",
+              "displayName": "DevPulse Stats",
+              "description": "Stay updated with DevPulse activities",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "widgetCategory": "home_screen|keyguard",
+              "initialStatePath": "./widgets/initial-state.android.tsx",
+              "previewImage": "./assets/widgets/devpulse-preview.png"
+            }
+          ]
         }
       ],
       [

@@ -1,9 +1,10 @@
-import Icon from '@/assets/images/icon.png';
 import { useTheme, useUser } from '@/hooks';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { Image } from 'expo-image';
+import { Image, type ImageProps } from 'expo-image';
 import React from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
+
+const defaultIcon = require('@/assets/images/icon.png') as ImageProps['source'];
 
 export const InitialLoader = () => {
   const { theme } = useTheme();
@@ -29,7 +30,7 @@ export const InitialLoader = () => {
   }, [pulseAnim]);
 
   const image = isAuthenticated && (user?.data?.photo || persistedUser?.photo);
-  const iconSource = image ? { uri: image } : Icon;
+  const iconSource: ImageProps['source'] = image ? { uri: image } : defaultIcon;
 
   return (
     <View

@@ -1,6 +1,6 @@
 'use no memo';
 
-import { Voltra } from 'voltra';
+import { Voltra } from '@use-voltra/ios';
 import type { StatsData } from './interface';
 
 export const DailyStatsWidgetIOS = ({

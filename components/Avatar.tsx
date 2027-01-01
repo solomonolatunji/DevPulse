@@ -1,12 +1,12 @@
 import { useTheme } from '@/hooks/useTheme';
 import { createAvatar } from '@dicebear/core';
 import * as personas from '@dicebear/personas';
-import { Image } from 'expo-image';
+import { Image, type ImageProps } from 'expo-image';
 import { useMemo } from 'react';
-import { ImageSourcePropType, View } from 'react-native';
+import { View } from 'react-native';
 
 interface AvatarProps {
-  source?: ImageSourcePropType;
+  source?: ImageProps['source'];
   initials?: string;
   size?: number;
   altColor?: string;

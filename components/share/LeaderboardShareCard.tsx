@@ -1,7 +1,7 @@
 import { useShareTheme } from '@/hooks/useShareTheme';
 import { LeaderboardUser } from '@/interfaces/leaderboard';
 import { Feather } from '@react-native-vector-icons/feather/static';
-import { forwardRef } from 'react';
+import { ComponentRef, forwardRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '../Avatar';
 import { Typography } from '../Typography';
@@ -18,7 +18,10 @@ interface LeaderboardShareCardProps {
   top3Users?: LeaderboardUser[];
 }
 
-export const LeaderboardShareCard = forwardRef<View, LeaderboardShareCardProps>(
+export const LeaderboardShareCard = forwardRef<
+  ComponentRef<typeof View>,
+  LeaderboardShareCardProps
+>(
   (
     {
       rank,

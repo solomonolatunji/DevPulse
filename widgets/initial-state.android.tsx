@@ -1,6 +1,6 @@
 'use no memo';
 
-import type { AndroidWidgetVariants } from 'voltra/android/client';
+import type { AndroidWidgetVariants } from '@use-voltra/android';
 import { DailyStatsWidgetAndroid } from './DailyStatsWidgetAndroid';
 
 const defaultStats = {

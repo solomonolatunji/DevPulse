@@ -1,6 +1,6 @@
 import { useTheme } from '@/hooks/useTheme';
 import { Feather } from '@react-native-vector-icons/feather/static';
-import React, { useRef, useState } from 'react';
+import React, { ComponentRef, useRef, useState } from 'react';
 import {
   TextInput as NativeTextInput,
   Pressable,
@@ -43,7 +43,7 @@ export const TextInput = ({
 }: InputProps) => {
   const { theme } = useTheme();
   const [isFocused, setIsFocused] = useState(false);
-  const inputRef = useRef<NativeTextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof NativeTextInput>>(null);
   type InputFocusEvent = Parameters<NonNullable<TextInputProps['onFocus']>>[0];
   type InputBlurEvent = Parameters<NonNullable<TextInputProps['onBlur']>>[0];
 

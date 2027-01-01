@@ -2,13 +2,13 @@
 
 import { androidNotificationService } from '@/services/android-notification.service';
 import { Platform } from 'react-native';
-import { Voltra } from 'voltra';
-import { updateAndroidWidget } from 'voltra/android/client';
+import { updateAndroidWidget } from '@use-voltra/android-client';
+import { Voltra } from '@use-voltra/ios';
 import {
   endAllLiveActivities,
   startLiveActivity,
   updateWidget,
-} from 'voltra/client';
+} from '@use-voltra/ios-client';
 import { DailyStatsWidgetAndroid } from './DailyStatsWidgetAndroid';
 import { DailyStatsWidgetIOS } from './DailyStatsWidgetIOS';
 import { StatsData } from './interface';

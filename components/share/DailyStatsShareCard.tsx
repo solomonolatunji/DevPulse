@@ -1,6 +1,6 @@
 import { useShareTheme } from '@/hooks/useShareTheme';
 import { Feather } from '@react-native-vector-icons/feather/static';
-import { forwardRef } from 'react';
+import { ComponentRef, forwardRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Typography } from '../Typography';
 import { ShareCardWrapper } from './ShareCardWrapper';
@@ -15,7 +15,10 @@ interface DailyStatsShareCardProps {
   total7d?: string;
 }
 
-export const DailyStatsShareCard = forwardRef<View, DailyStatsShareCardProps>(
+export const DailyStatsShareCard = forwardRef<
+  ComponentRef<typeof View>,
+  DailyStatsShareCardProps
+>(
   (
     {
       date,

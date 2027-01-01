@@ -1,6 +1,6 @@
 import { useTheme, useUser } from '@/hooks';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { forwardRef } from 'react';
+import React, { ComponentRef, forwardRef } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '../Avatar';
 import { Typography } from '../Typography';
@@ -14,7 +14,10 @@ interface ShareCardWrapperProps {
   photo?: string | null;
 }
 
-export const ShareCardWrapper = forwardRef<View, ShareCardWrapperProps>(
+export const ShareCardWrapper = forwardRef<
+  ComponentRef<typeof View>,
+  ShareCardWrapperProps
+>(
   (
     { children, accentColor, outerPadding = 32, displayName, username, photo },
     ref,

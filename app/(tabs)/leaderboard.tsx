@@ -343,7 +343,7 @@ export default function LeaderboardScreen() {
             <View style={styles.footerLoader}>
               <ActivityIndicator color={theme.colors.primary} />
             </View>
-          ) : null
+          ) : undefined
         }
         onEndReached={() => {
           if (hasNextPage && !isFetchingNextPage) {
@@ -384,7 +384,7 @@ export default function LeaderboardScreen() {
                   : 'Unable to fetch leaderboard data at this time.'}
               </Typography>
             </View>
-          ) : null
+          ) : undefined
         }
       />
 

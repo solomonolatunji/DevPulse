@@ -254,7 +254,7 @@ export const GoalForm = ({
 
         <Button
           label={isEdit ? 'Update Goal' : 'Create Goal'}
-          onPress={handleSubmit(onFormSubmit)}
+          onPress={() => void handleSubmit(onFormSubmit)()}
           loading={isLoading}
           style={styles.button}
           size="lg"

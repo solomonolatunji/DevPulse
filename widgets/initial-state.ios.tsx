@@ -1,6 +1,6 @@
 'use no memo';
 
-import type { WidgetVariants as VoltraWidgetVariants } from 'voltra';
+import type { WidgetVariants as VoltraWidgetVariants } from '@use-voltra/ios';
 import { DailyStatsWidgetIOS } from './DailyStatsWidgetIOS';
 
 const defaultStats = {

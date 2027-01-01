@@ -1,6 +1,6 @@
 'use no memo';
 
-import { VoltraAndroid } from 'voltra/android';
+import { VoltraAndroid } from '@use-voltra/android';
 import type { StatsData } from './interface';
 
 export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
@@ -9,6 +9,7 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
       deepLinkUrl="devpulse://"
       style={{
         padding: 16,
+        gap: 12,
         borderRadius: 24,
         backgroundColor: stats.theme.surface,
         borderColor: stats.theme.border,
@@ -20,7 +21,7 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
       <VoltraAndroid.Row
         style={{
           alignItems: 'center',
-          marginBottom: 12,
+          gap: 8,
           backgroundColor: stats.theme.primary + '15',
           paddingHorizontal: 10,
           paddingVertical: 6,
@@ -33,7 +34,6 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
             height: 14,
             borderRadius: 4,
             backgroundColor: stats.theme.primary,
-            marginRight: 8,
           }}
         />
         <VoltraAndroid.Text
@@ -54,6 +54,7 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
           justifyContent: 'center',
           width: '100%',
           paddingLeft: 4,
+          gap: 2,
         }}
       >
         <VoltraAndroid.Text
@@ -73,7 +74,6 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
             color: stats.theme.textSecondary,
             fontSize: 14,
             fontWeight: '600',
-            marginTop: 2,
           }}
         >
           {stats.todayPercent}% daily average
@@ -84,7 +84,7 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
         <VoltraAndroid.Column
           style={{
             width: '100%',
-            marginTop: 12,
+            gap: 14,
             backgroundColor: stats.theme.surfaceSubtle,
             borderRadius: 18,
             padding: 14,
@@ -94,7 +94,7 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
             <VoltraAndroid.Row
               style={{
                 alignItems: 'center',
-                marginBottom: stats.topLanguage ? 14 : 0,
+                gap: 12,
                 width: '100%',
               }}
             >
@@ -102,7 +102,7 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
                 style={{
                   alignItems: 'center',
                   flex: 1,
-                  marginRight: 12,
+                  gap: 10,
                 }}
               >
                 <VoltraAndroid.Box
@@ -112,7 +112,6 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
                     borderRadius: 5,
                     backgroundColor:
                       stats.topProject.color || stats.theme.primary,
-                    marginRight: 10,
                   }}
                 />
                 <VoltraAndroid.Text
@@ -143,11 +142,11 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
           )}
 
           {stats.topLanguage && (
-            <VoltraAndroid.Column style={{ width: '100%' }}>
+            <VoltraAndroid.Column style={{ width: '100%', gap: 8 }}>
               <VoltraAndroid.Row
                 style={{
                   alignItems: 'center',
-                  marginBottom: 8,
+                  gap: 12,
                   width: '100%',
                 }}
               >
@@ -155,7 +154,6 @@ export const DailyStatsWidgetAndroid = ({ stats }: { stats: StatsData }) => {
                   maxLines={1}
                   style={{
                     flex: 1,
-                    marginRight: 12,
                     color: stats.theme.text,
                     fontSize: 13,
                     fontWeight: '700',

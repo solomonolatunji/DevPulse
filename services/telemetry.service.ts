@@ -204,7 +204,6 @@ class TelemetryService {
       defaultOptIn: false,
       preloadFeatureFlags: false,
       disableSurveys: true,
-      disableRemoteConfig: true,
       sendFeatureFlagEvent: false,
     });
 
