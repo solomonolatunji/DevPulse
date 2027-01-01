@@ -15,12 +15,13 @@ interface AvatarProps {
 }
 
 const getInitials = (value?: string) => {
-  if (!value) return '?';
-  const parts = value.trim().split(/\s+/).filter(Boolean);
+  const trimmed = value?.trim();
+  if (!trimmed) return '?';
+  const parts = trimmed.split(/\s+/).filter(Boolean);
   if (parts.length >= 2) {
     return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
   }
-  return value.trim().slice(0, 2).toUpperCase();
+  return trimmed.slice(0, 2).toUpperCase();
 };
 
 export const Avatar = ({

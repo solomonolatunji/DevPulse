@@ -33,6 +33,12 @@ class AndroidNotificationService {
         ? `${stats.activeProject} · ${hero.value}`
         : `DevPulse · ${hero.value}`;
 
+      const metric = stats.config?.primaryMetric ?? 'today_time';
+      const publicText =
+        metric === 'today_time'
+          ? `${hero.value} coded today`
+          : 'Coding activity active';
+
       await upsertAndroidOngoingNotification(
         <AndroidOngoingNotification.Progress
           title={title}
@@ -42,7 +48,7 @@ class AndroidNotificationService {
           max={maxSeconds}
           publicVersion={{
             title: 'DevPulse',
-            text: `${hero.value} coded today`,
+            text: publicText,
           }}
         >
           <AndroidOngoingNotification.Action

@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   chip: {
-    minHeight: 36,
+    minHeight: 44,
     paddingHorizontal: 14,
     paddingVertical: 8,
     justifyContent: 'center',

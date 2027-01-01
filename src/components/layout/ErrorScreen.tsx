@@ -1,60 +1,89 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+} from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { type ErrorBoundaryProps } from 'expo-router';
 
-import { Button, Card, Typography } from '@/components';
-import { useTheme } from '@/hooks';
+import { darkTheme } from '@/theme/dark';
+import { lightTheme } from '@/theme/light';
 
+/**
+ * Root-level fallback rendered by Expo Router outside AppProviders,
+ * so it must not depend on ThemeContext or app providers.
+ */
 export default function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
-  const { theme } = useTheme();
+  const palette = useColorScheme() === 'dark' ? darkTheme : lightTheme;
 
   return (
     <SafeAreaView
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={[styles.container, { backgroundColor: palette.colors.background }]}
       edges={['top', 'left', 'right']}
     >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Typography
-          variant="headline"
-          weight="bold"
-          color={theme.colors.primary}
-          style={styles.icon}
+        <View
+          style={[
+            styles.iconCircle,
+            { backgroundColor: palette.colors.surfaceSubtle },
+          ]}
         >
-          !
-        </Typography>
+          <Text style={[styles.iconText, { color: palette.colors.primary }]}>
+            !
+          </Text>
+        </View>
 
-        <Typography variant="title" weight="bold" style={styles.title}>
+        <Text style={[styles.title, { color: palette.colors.text }]}>
           Something went wrong
-        </Typography>
+        </Text>
 
-        <Typography
-          variant="body"
-          color={theme.colors.textSecondary}
-          style={styles.message}
-        >
+        <Text style={[styles.message, { color: palette.colors.textSecondary }]}>
           {error?.message || 'An unexpected runtime error occurred.'}
-        </Typography>
+        </Text>
 
-        {error?.stack && (
-          <Card style={styles.stackCard}>
-            <Typography
-              variant="caption"
-              color={theme.colors.textSecondary}
+        {error?.stack ? (
+          <View
+            style={[
+              styles.stackCard,
+              {
+                backgroundColor: palette.colors.surface,
+                borderColor: palette.colors.border,
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.stackText,
+                { color: palette.colors.textSecondary },
+              ]}
               numberOfLines={20}
             >
               {error.stack}
-            </Typography>
-          </Card>
-        )}
+            </Text>
+          </View>
+        ) : null}
 
-        <View style={styles.buttonContainer}>
-          <Button label="Try Again" onPress={retry} fullWidth size="lg" />
-        </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => void retry()}
+          style={({ pressed }) => [
+            styles.retryButton,
+            {
+              backgroundColor: palette.colors.primary,
+              opacity: pressed ? 0.85 : 1,
+            },
+          ]}
+        >
+          <Text style={styles.retryLabel}>Try Again</Text>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
@@ -70,30 +99,52 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  icon: {
+  iconCircle: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    textAlign: 'center',
-    lineHeight: 64,
-    backgroundColor: 'rgba(0,0,0,0.05)',
+    alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: 24,
-    overflow: 'hidden',
+  },
+  iconText: {
+    fontSize: 32,
+    fontWeight: '700',
   },
   title: {
+    fontSize: 22,
+    fontWeight: '700',
     marginBottom: 12,
     textAlign: 'center',
   },
   message: {
+    fontSize: 15,
+    lineHeight: 22,
     textAlign: 'center',
     marginBottom: 24,
   },
   stackCard: {
     width: '100%',
     padding: 16,
+    borderRadius: 16,
+    borderWidth: 1,
     marginBottom: 24,
   },
-  buttonContainer: {
+  stackText: {
+    fontSize: 12,
+    lineHeight: 18,
+  },
+  retryButton: {
     width: '100%',
+    minHeight: 52,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
+  retryLabel: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });
