@@ -188,6 +188,12 @@ export default function SettingsScreen() {
             description="Request and download WakaTime archives"
             onPress={() => router.push('/settings/data-dumps')}
           />
+          <SettingItem
+            icon="heart"
+            label="Health & Coding"
+            description="Correlate coding hours with sleep & steps"
+            onPress={() => router.push('/stats/health')}
+          />
         </Card>
 
         {/* Theming Section */}

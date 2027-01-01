@@ -4,6 +4,7 @@ export * from './use-data-dumps';
 export * from './use-durations';
 export * from './use-goal-mutation';
 export * from './use-goals';
+export * from './use-health-correlation';
 export * from './use-leaderboard';
 export * from './use-metadata';
 export * from './use-private-leaderboards';

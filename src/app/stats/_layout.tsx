@@ -9,6 +9,7 @@ export default function StatsLayout() {
       <Stack.Screen name="daily" />
       <Stack.Screen name="sessions" />
       <Stack.Screen name="ai" />
+      <Stack.Screen name="health" />
     </DefaultStackLayout>
   );
 }

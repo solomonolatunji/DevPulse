@@ -1,5 +1,6 @@
 export * from './base64';
 export * from './colors';
+export * from './correlation';
 export * from './date';
 export * from './formatters';
 export * from './math';
