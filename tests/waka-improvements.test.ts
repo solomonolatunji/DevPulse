@@ -1,3 +1,5 @@
+import { describe, expect, it, vi } from 'vitest';
+
 import { AuthConfig } from '@/constants/auth';
 import {
   getHistoricalRangeOptions,
@@ -8,11 +10,11 @@ import type { WakaTimeSummary } from '@/interfaces/summary';
 import { resolveStatsRange } from '@/utilities/dateUtils';
 import { buildWidgetStatsFromSummary } from '@/utilities/widgetStats';
 
-jest.mock('expo-auth-session', () => ({
-  makeRedirectUri: jest.fn(({ scheme, path }) => `${scheme}://${path}`),
+vi.mock('expo-auth-session', () => ({
+  makeRedirectUri: vi.fn(({ scheme, path }) => `${scheme}://${path}`),
 }));
 
-jest.mock('@/utilities/config', () => ({
+vi.mock('@/utilities/config', () => ({
   config: {
     WAKATIME_API_BASE_URL: 'https://api.wakatime.com/api/v1',
     WAKATIME_APP_ID: 'test-app-id',

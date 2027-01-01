@@ -1,0 +1,317 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "import", "jsx-a11y"],
+  "ignorePatterns": [
+    "dist/**",
+    ".expo/**",
+    "node_modules/**",
+    "android/**",
+    "ios/**",
+    "scripts/**",
+    "*.d.ts",
+    "babel.config.js",
+    "metro.config.js",
+    "vitest.config.mts"
+  ],
+  "rules": {
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "property": "MediaTypeOptions",
+        "message": "ImagePicker.MediaTypeOptions is deprecated; use mediaTypes: ['images'] instead."
+      },
+      {
+        "object": "Alert",
+        "property": "alert",
+        "message": "Use a BottomSheet modal instead of Alert.alert."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "max-lines": [
+          "error",
+          { "max": 450, "skipBlankLines": false, "skipComments": false }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react-native",
+                "importNames": ["StyleSheet"],
+                "message": "src/app/ route files must not import StyleSheet; move styling to features/*/screens/ or components/."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["**/*.styles", "**/styles", "**/styles.*"],
+                "message": "src/app/ route files must not import style files; render screen components from features/ instead."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/api/**/*.{ts,tsx}",
+        "src/components/**/*.{ts,tsx}",
+        "src/constants/**/*.{ts,tsx}",
+        "src/enums/**/*.{ts,tsx}",
+        "src/hooks/**/*.{ts,tsx}",
+        "src/interfaces/**/*.{ts,tsx}",
+        "src/lib/**/*.{ts,tsx}",
+        "src/providers/**/*.{ts,tsx}",
+        "src/queries/**/*.{ts,tsx}",
+        "src/store/**/*.{ts,tsx}",
+        "src/theme/**/*.{ts,tsx}",
+        "src/utilities/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Shared src/ modules must not import from features/; keep dependencies flowing one way."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/auth/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: auth cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/dashboard/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: dashboard cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/devs/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: devs cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/goals/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: goals cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/leaderboard/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@projects/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: leaderboard cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/projects/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@settings/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: projects cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/settings/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@stats/**"
+                ],
+                "message": "Features must be self-contained: settings cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/stats/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@auth/**",
+                  "@dashboard/**",
+                  "@devs/**",
+                  "@goals/**",
+                  "@leaderboard/**",
+                  "@projects/**",
+                  "@settings/**"
+                ],
+                "message": "Features must be self-contained: stats cannot import from another feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/enums/**/*.ts"],
+      "rules": {
+        "typescript/no-redeclare": "off"
+      }
+    }
+  ]
+}
