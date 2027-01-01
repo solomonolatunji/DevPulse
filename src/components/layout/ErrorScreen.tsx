@@ -82,7 +82,14 @@ export default function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
             },
           ]}
         >
-          <Text style={styles.retryLabel}>Try Again</Text>
+          <Text
+            style={[
+              styles.retryLabel,
+              { color: palette.colors.primaryForeground },
+            ]}
+          >
+            Try Again
+          </Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
@@ -143,7 +150,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   retryLabel: {
-    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },
