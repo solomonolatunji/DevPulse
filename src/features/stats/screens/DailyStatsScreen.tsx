@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { endOfDay, format, parseISO, startOfDay } from 'date-fns';
+import { endOfDay, format, isValid, parseISO, startOfDay } from 'date-fns';
 
 import { useLocalSearchParams } from 'expo-router';
 
@@ -25,10 +25,9 @@ export default function DailyScreen() {
   const [fallbackDate] = useState(() => new Date());
   const selectedDate = useMemo(() => {
     if (params.date) {
-      try {
-        return parseISO(params.date);
-      } catch {
-        return fallbackDate;
+      const parsed = parseISO(params.date);
+      if (isValid(parsed)) {
+        return parsed;
       }
     }
     return fallbackDate;

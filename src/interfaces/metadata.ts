@@ -67,7 +67,7 @@ export interface WakaTimeUserAgentsResponse {
 
 export interface WakaTimeDataDump {
   id: string;
-  type: 'daily' | 'heartbeats' | string;
+  type: 'daily' | 'heartbeats';
   status: string;
   percent_complete?: number;
   download_url?: string | null;

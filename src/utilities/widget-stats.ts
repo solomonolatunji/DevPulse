@@ -36,11 +36,20 @@ export interface BuildWidgetStatsOptions {
 
 const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
+const parseLocalCalendarDate = (dateStr?: string): Date => {
+  if (!dateStr) return new Date();
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr);
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  }
+  return new Date(dateStr);
+};
+
 const buildDailyTrend = (summaries?: WakaTimeSummary[]): WidgetDailyPoint[] => {
   if (!summaries?.length) return [];
   const slice = summaries.slice(-7);
   return slice.map((entry, idx) => {
-    const parsed = entry.range?.date ? new Date(entry.range.date) : new Date();
+    const parsed = parseLocalCalendarDate(entry.range?.date);
     const label = Number.isNaN(parsed.getTime())
       ? `${idx + 1}`
       : WEEKDAY_LABELS[parsed.getDay()];

@@ -4,6 +4,8 @@ import { Image, type ImageProps } from 'expo-image';
 
 import { useTheme } from '@/hooks/use-theme';
 
+import { Typography } from './Typography';
+
 interface AvatarProps {
   source?: ImageProps['source'];
   initials?: string;
@@ -12,8 +14,24 @@ interface AvatarProps {
   textColor?: string;
 }
 
-export const Avatar = ({ source, size = 40, altColor }: AvatarProps) => {
+const getInitials = (value?: string) => {
+  if (!value) return '?';
+  const parts = value.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return value.trim().slice(0, 2).toUpperCase();
+};
+
+export const Avatar = ({
+  source,
+  initials,
+  size = 40,
+  altColor,
+  textColor,
+}: AvatarProps) => {
   const { theme } = useTheme();
+  const fontSize = Math.max(11, Math.round(size * 0.36));
 
   return (
     <View
@@ -34,7 +52,15 @@ export const Avatar = ({ source, size = 40, altColor }: AvatarProps) => {
           contentFit="cover"
           transition={200}
         />
-      ) : null}
+      ) : (
+        <Typography
+          weight="bold"
+          color={textColor || theme.colors.text}
+          style={{ fontSize }}
+        >
+          {getInitials(initials)}
+        </Typography>
+      )}
     </View>
   );
 };

@@ -96,8 +96,16 @@ const fetchIosHealthMetrics = async (
       ...entry,
       sleepHours: Number(entry.sleepHours.toFixed(1)),
     }));
+    const hasSamples = days.some((day) => day.steps > 0 || day.sleepHours > 0);
 
-    return { available: true, authorized: true, platformLabel, days };
+    return {
+      available: true,
+      // Empty initial queries cannot prove read permission was granted,
+      // so treat only explicit connect requests or returned samples as authorized.
+      authorized: requestAccess || hasSamples,
+      platformLabel,
+      days,
+    };
   } catch {
     return {
       available: false,
@@ -173,8 +181,16 @@ const fetchAndroidHealthMetrics = async (
       ...entry,
       sleepHours: Number(entry.sleepHours.toFixed(1)),
     }));
+    const hasSamples = days.some((day) => day.steps > 0 || day.sleepHours > 0);
 
-    return { available: true, authorized: true, platformLabel, days };
+    return {
+      available: true,
+      // Empty initial queries cannot prove read permission was granted,
+      // so treat only explicit connect requests or returned samples as authorized.
+      authorized: requestAccess || hasSamples,
+      platformLabel,
+      days,
+    };
   } catch {
     return {
       available: false,

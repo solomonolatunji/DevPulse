@@ -1,6 +1,6 @@
 # WakaTime API Reference
 
-Base URL: `https://api.wakatime.com/api/v1` (configured via `EXPO_PUBLIC_WAKATIME_API_BASE_URL`).
+Base URL: `https://wakatime.com/api/v1` (configured via `EXPO_PUBLIC_WAKATIME_API_BASE_URL`).
 
 ## OAuth 2.0 Scopes (`src/constants/auth.ts`)
 

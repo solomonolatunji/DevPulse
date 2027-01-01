@@ -3,6 +3,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import * as SecureStore from 'expo-secure-store';
 
+import { queryClient } from '@/lib/query-client';
+
 interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
@@ -65,6 +67,7 @@ export const useAuthStore = create<AuthState>()(
       },
       setUser: (user) => set({ user }),
       logout: () => {
+        queryClient.clear();
         set({
           accessToken: null,
           refreshToken: null,

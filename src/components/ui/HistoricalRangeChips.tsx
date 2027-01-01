@@ -1,6 +1,13 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
-import { ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import {
+  AppState,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
+
+import { format } from 'date-fns';
 
 import {
   getHistoricalRangeOptions,
@@ -20,7 +27,24 @@ export const HistoricalRangeChips = ({
   onChange,
 }: HistoricalRangeChipsProps) => {
   const { theme } = useTheme();
-  const options = useMemo(() => getHistoricalRangeOptions(), []);
+  const [dateKey, setDateKey] = useState(() =>
+    format(new Date(), 'yyyy-MM-dd'),
+  );
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        const nextKey = format(new Date(), 'yyyy-MM-dd');
+        setDateKey((prev) => (prev === nextKey ? prev : nextKey));
+      }
+    });
+    return () => subscription.remove();
+  }, []);
+
+  const options = useMemo(() => {
+    const [year, month, day] = dateKey.split('-').map(Number);
+    return getHistoricalRangeOptions(new Date(year, month - 1, day));
+  }, [dateKey]);
 
   return (
     <ScrollView
@@ -34,6 +58,9 @@ export const HistoricalRangeChips = ({
           <TouchableOpacity
             key={option.value}
             activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityState={{ selected: isSelected }}
+            hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
             onPress={() => onChange(option.value)}
             style={[
               styles.chip,
@@ -70,8 +97,11 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   chip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    minHeight: 36,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
     borderRadius: 999,
     borderWidth: 1,
   },

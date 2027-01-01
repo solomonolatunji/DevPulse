@@ -167,10 +167,17 @@ export const wakaApi = {
   getStatusBarToday: (): Promise<WakaTimeStatusBarToday> =>
     fetchWithAuth<WakaTimeStatusBarToday>('/users/current/status_bar/today'),
 
-  getPrivateLeaderboards: (): Promise<WakaTimePrivateLeaderboardsResponse> =>
-    fetchWithAuth<WakaTimePrivateLeaderboardsResponse>(
-      '/users/current/private_leaderboards',
-    ),
+  getPrivateLeaderboards: (
+    page?: number,
+  ): Promise<WakaTimePrivateLeaderboardsResponse> => {
+    const params = new URLSearchParams();
+    if (page) params.append('page', page.toString());
+
+    const queryString = params.toString() ? `?${params.toString()}` : '';
+    return fetchWithAuth<WakaTimePrivateLeaderboardsResponse>(
+      `/users/current/private_leaderboards${queryString}`,
+    );
+  },
 
   getPrivateLeaderboard: (
     id: string,
@@ -185,8 +192,15 @@ export const wakaApi = {
     );
   },
 
-  getUserAgents: (): Promise<WakaTimeUserAgentsResponse> =>
-    fetchWithAuth<WakaTimeUserAgentsResponse>('/users/current/user_agents'),
+  getUserAgents: (page?: number): Promise<WakaTimeUserAgentsResponse> => {
+    const params = new URLSearchParams();
+    if (page) params.append('page', page.toString());
+
+    const queryString = params.toString() ? `?${params.toString()}` : '';
+    return fetchWithAuth<WakaTimeUserAgentsResponse>(
+      `/users/current/user_agents${queryString}`,
+    );
+  },
 
   getDataDumps: (): Promise<WakaTimeDataDumpsResponse> =>
     fetchWithAuth<WakaTimeDataDumpsResponse>('/users/current/data_dumps'),

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { AppState, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { Feather } from '@react-native-vector-icons/feather/static';
 import {
@@ -56,7 +56,17 @@ export const MonthlyCalendarCard = ({
   const { theme, isDark } = useTheme();
   const router = useRouter();
 
-  const [now] = useState(() => new Date());
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        setNow(new Date());
+      }
+    });
+    return () => subscription.remove();
+  }, []);
+
   const isCurrentMonth = isSameMonth(monthDate, now);
 
   const start = startOfMonth(monthDate);

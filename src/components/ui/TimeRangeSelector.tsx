@@ -35,18 +35,18 @@ export const TimeRangeSelector = ({
     (width - horizontalMargin - containerPadding * 2) / availableRanges.length;
 
   const [animatedValue] = useState(() => new Animated.Value(0));
+  const selectedIndex = availableRanges.findIndex((r) => r.value === value);
 
   useEffect(() => {
-    const index = availableRanges.findIndex((r) => r.value === value);
-    if (index !== -1) {
+    if (selectedIndex !== -1) {
       Animated.spring(animatedValue, {
-        toValue: index * segmentWidth,
+        toValue: selectedIndex * segmentWidth,
         useNativeDriver: true,
         friction: 12,
         tension: 50,
       }).start();
     }
-  }, [value, segmentWidth, availableRanges, animatedValue]);
+  }, [selectedIndex, segmentWidth, animatedValue]);
 
   return (
     <View
@@ -58,18 +58,20 @@ export const TimeRangeSelector = ({
         },
       ]}
     >
-      <Animated.View
-        style={[
-          styles.activeSegment,
-          {
-            width: segmentWidth,
-            transform: [{ translateX: animatedValue }],
-            backgroundColor: theme.colors.surface,
-            borderColor: theme.colors.primary,
-            left: containerPadding,
-          },
-        ]}
-      />
+      {selectedIndex !== -1 && (
+        <Animated.View
+          style={[
+            styles.activeSegment,
+            {
+              width: segmentWidth,
+              transform: [{ translateX: animatedValue }],
+              backgroundColor: theme.colors.surface,
+              borderColor: theme.colors.primary,
+              left: containerPadding,
+            },
+          ]}
+        />
+      )}
       <View style={styles.segmentsContainer}>
         {availableRanges.map((range) => {
           const isSelected = value === range.value;

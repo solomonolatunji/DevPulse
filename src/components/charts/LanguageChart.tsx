@@ -8,7 +8,8 @@ import { useTheme } from '@/hooks';
 import { WakaTimeLanguage } from '@/interfaces';
 import { useMetadata } from '@/queries';
 
-import { Button, Typography } from '../';
+import { Button } from '../ui/Button';
+import { Typography } from '../ui/Typography';
 
 const SIZE = 240;
 const RADIUS = SIZE / 2 - 20;

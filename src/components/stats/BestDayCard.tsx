@@ -5,9 +5,11 @@ import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-
 
 import { useRouter } from 'expo-router';
 
-import { Card, Typography } from '@/components';
 import { useTheme } from '@/hooks';
 import { calculatePercentageChange, formatDate } from '@/utilities';
+
+import { Card } from '../ui/Card';
+import { Typography } from '../ui/Typography';
 
 interface BestDayCardProps {
   date?: string;

@@ -27,9 +27,17 @@ const formatCost = (cost: number): string => {
 export default function AIScreen() {
   const { theme } = useTheme();
   const params = useLocalSearchParams<{ range?: string }>();
+  const [prevParamRange, setPrevParamRange] = useState(params.range);
   const [range, setRange] = useState<TimeRange>(() =>
     params.range ? resolveStatsRange(params.range) : 'last_7_days',
   );
+
+  if (params.range !== prevParamRange) {
+    setPrevParamRange(params.range);
+    if (params.range) {
+      setRange(resolveStatsRange(params.range));
+    }
+  }
 
   const { data: stats, isLoading, refetch, isRefetching } = useStats(range);
 

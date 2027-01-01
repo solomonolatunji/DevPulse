@@ -48,7 +48,7 @@ export const describeCorrelation = (
   metricLabel: string,
 ): string => {
   if (score === null) {
-    return `Need at least 3 days of both coding and ${metricLabel} data.`;
+    return `Unable to calculate a coding-time and ${metricLabel} correlation from the available data.`;
   }
 
   const absScore = Math.abs(score);

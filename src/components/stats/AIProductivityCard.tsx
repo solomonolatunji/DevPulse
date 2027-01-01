@@ -2,9 +2,12 @@ import React from 'react';
 
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Typography } from '@/components';
 import { useTheme } from '@/hooks';
 import { WakaTimeAIAgentBreakdown } from '@/interfaces';
+
+import { Button } from '../ui/Button';
+import { Card } from '../ui/Card';
+import { Typography } from '../ui/Typography';
 
 interface AIProductivityCardProps {
   aiAdditions: number;

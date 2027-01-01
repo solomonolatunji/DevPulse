@@ -132,7 +132,9 @@ export default function Dashboard() {
   const handleRefresh = useCallback(() => {
     void refetchStats();
     void refetchAllTime();
-    void refetchStatusBar();
+    if (!selectedOrganization) {
+      void refetchStatusBar();
+    }
     void refetchToday();
     void refetchWeek();
     void refetchMonth();
@@ -140,6 +142,7 @@ export default function Dashboard() {
       setWidgetConfig(savedSettings.widgetConfig);
     });
   }, [
+    selectedOrganization,
     refetchStats,
     refetchAllTime,
     refetchStatusBar,

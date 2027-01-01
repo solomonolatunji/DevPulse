@@ -27,7 +27,7 @@ import {
 } from '@/utilities';
 import '@/utilities/web-storage-shim';
 
-export { ErrorBoundary } from 'expo-router';
+export { default as ErrorBoundary } from '@/components/layout/ErrorScreen';
 
 SplashScreen.preventAutoHideAsync();
 WebBrowser.maybeCompleteAuthSession();

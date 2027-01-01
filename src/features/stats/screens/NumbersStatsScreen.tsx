@@ -45,9 +45,17 @@ export default function NumbersScreen() {
   const { theme } = useTheme();
   const { getLanguageColor, getEditorColor, getMachineColor } = useMetadata();
   const params = useLocalSearchParams<{ range?: string }>();
+  const [prevParamRange, setPrevParamRange] = useState(params.range);
   const [range, setRange] = useState<TimeRange>(() =>
     params.range ? resolveStatsRange(params.range) : 'last_7_days',
   );
+
+  if (params.range !== prevParamRange) {
+    setPrevParamRange(params.range);
+    if (params.range) {
+      setRange(resolveStatsRange(params.range));
+    }
+  }
 
   const {
     data: stats,

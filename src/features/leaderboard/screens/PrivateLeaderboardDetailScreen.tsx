@@ -36,6 +36,7 @@ export default function PrivateLeaderboardDetailScreen() {
     isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
+    error,
     refetch,
   } = usePrivateLeaderboard(id);
 
@@ -105,10 +106,24 @@ export default function PrivateLeaderboardDetailScreen() {
           }
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Feather name="users" size={44} color={theme.colors.border} />
+              <Feather
+                name={error ? 'lock' : 'users'}
+                size={44}
+                color={theme.colors.border}
+              />
               <Typography variant="title" weight="semibold">
-                No Ranked Members Yet
+                {error ? 'Unable to Load Leaderboard' : 'No Ranked Members Yet'}
               </Typography>
+              {error ? (
+                <Typography
+                  variant="caption"
+                  color={theme.colors.textSecondary}
+                  style={styles.emptyText}
+                >
+                  Re-authenticate to ensure the read_private_leaderboards scope
+                  is granted, or try refreshing.
+                </Typography>
+              ) : null}
             </View>
           }
         />
@@ -121,5 +136,14 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   listContent: { paddingBottom: 40 },
   footer: { paddingVertical: 16, alignItems: 'center' },
-  empty: { alignItems: 'center', paddingVertical: 64, gap: 12 },
+  empty: {
+    alignItems: 'center',
+    paddingVertical: 64,
+    paddingHorizontal: 32,
+    gap: 12,
+  },
+  emptyText: {
+    textAlign: 'center',
+    lineHeight: 20,
+  },
 });

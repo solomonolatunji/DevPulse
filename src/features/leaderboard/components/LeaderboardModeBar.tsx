@@ -24,6 +24,7 @@ export function LeaderboardModeBar({
   return (
     <View style={styles.wrapper}>
       <View
+        accessibilityRole="tablist"
         style={[
           styles.segmented,
           { backgroundColor: theme.colors.surfaceHighlight },
@@ -40,6 +41,8 @@ export function LeaderboardModeBar({
             <TouchableOpacity
               key={tab.key}
               activeOpacity={0.7}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
               onPress={() => onModeChange(tab.key)}
               style={[
                 styles.segmentBtn,
@@ -61,7 +64,7 @@ export function LeaderboardModeBar({
       </View>
 
       {mode === LeaderboardMode.Public && (
-        <View style={styles.boardRow}>
+        <View accessibilityRole="tablist" style={styles.boardRow}>
           {(
             [
               { key: LeaderboardBoardType.Time, label: 'HOURS CODED' },
@@ -73,6 +76,8 @@ export function LeaderboardModeBar({
               <TouchableOpacity
                 key={tab.key}
                 activeOpacity={0.7}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
                 onPress={() => onBoardTypeChange(tab.key)}
                 style={[
                   styles.boardBtn,

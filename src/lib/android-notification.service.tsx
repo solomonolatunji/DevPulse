@@ -40,6 +40,10 @@ class AndroidNotificationService {
           shortCriticalText={hero.value}
           value={progressValue}
           max={maxSeconds}
+          publicVersion={{
+            title: 'DevPulse',
+            text: `${hero.value} coded today`,
+          }}
         >
           <AndroidOngoingNotification.Action
             title="Daily Stats"
@@ -56,7 +60,7 @@ class AndroidNotificationService {
           deepLinkUrl: hero.deepLink,
           color: stats.theme.primary,
           category: 'progress',
-          visibility: 'public',
+          visibility: 'private',
           requestPromotedOngoing: true,
           fallbackBehavior: 'standard',
         },

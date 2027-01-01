@@ -8,16 +8,31 @@ export const STATS_RANGES = [
   { label: 'All Time', value: WakaTimePresetRange.AllTime },
 ] as const;
 
+type Digit = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';
+type MonthNumber =
+  | '01'
+  | '02'
+  | '03'
+  | '04'
+  | '05'
+  | '06'
+  | '07'
+  | '08'
+  | '09'
+  | '10'
+  | '11'
+  | '12';
+
 export type PresetStatsRange = `${WakaTimePresetRange}`;
-export type WakaTimeYearRange = `${number}`;
-export type WakaTimeMonthRange = `${number}-${number}`;
+export type WakaTimeYearRange = `20${'0' | '1' | '2' | '3'}${Digit}`;
+export type WakaTimeMonthRange = `${WakaTimeYearRange}-${MonthNumber}`;
 export type StatsRange =
   | PresetStatsRange
   | WakaTimeYearRange
   | WakaTimeMonthRange;
 
-const YEAR_REGEX = /^\d{4}$/;
-const MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
+const YEAR_REGEX = /^20[0-3]\d$/;
+const MONTH_REGEX = /^20[0-3]\d-(0[1-9]|1[0-2])$/;
 
 export const isPresetStatsRange = (
   value: string,

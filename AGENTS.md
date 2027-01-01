@@ -17,7 +17,7 @@ Read the exact versioned docs at https://docs.expo.dev/versions/v58.0.0/ before 
 ## Folder Structure
 
 - `src/api/` — HTTP client (`http.ts`, `api.ts`) and typed API modules (`auth-api.ts` → `authApi`, `waka-api.ts` → `wakaApi`)
-- `src/app/` — Thin Expo Router route files only (re-exporting screens from `src/features/*/screens/`)
+- `src/app/` — Thin Expo Router route files; leaf routes re-export screens from `src/features/*/screens/`, while layouts and entry/error routes provide routing and bootstrap glue.
 - `src/components/` — Shared UI (`ui/`, `layout/`, `nav/`, `charts/`, `stats/`, `share/`, `skeletons/`)
 - `src/constants/` — App constants & OAuth config (`auth.ts` → `AUTH_CONFIG`, kebab-case files)
 - `src/enums/` — Shared TypeScript enums (`*.enum.ts`)
@@ -42,8 +42,8 @@ Read the exact versioned docs at https://docs.expo.dev/versions/v58.0.0/ before 
 
 - **File Length (`max-lines: 450`):** Every `src/**/*.{ts,tsx}` file must stay at or below 450 lines.
 - **Thin Route Files:** `src/app/` files must never import `StyleSheet` or `styles` modules.
-- **One-Way Dependencies:** Shared modules under `src/` must never import from `src/features/*` or `@<feature>/*`.
-- **Feature Isolation:** Features must never import from other features. Lift shared code to `src/`.
+- **One-Way Dependencies:** Shared modules under `src/` must never import from `src/features/*` or `@<feature>/*` aliases.
+- **Feature Isolation:** Features must never import from other features via aliases (`@<other>/*` or `@/features/*`); avoid relative cross-feature imports too. Lift shared code to `src/`.
 - **Restricted APIs:** Never use `Alert.alert` (use `BottomSheet`) or deprecated `ImagePicker.MediaTypeOptions`.
 - **Zero Circular Dependencies:** Keep `npm run check:cycles` clean.
 

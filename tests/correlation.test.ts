@@ -17,7 +17,7 @@ describe('coding and health correlation helpers', () => {
   });
 
   it('formats readable correlation descriptions', () => {
-    expect(describeCorrelation(null, 'sleep')).toContain('at least 3 days');
+    expect(describeCorrelation(null, 'sleep')).toContain('Unable to calculate');
     expect(describeCorrelation(0.05, 'steps')).toContain('Little to no link');
     expect(describeCorrelation(0.82, 'sleep')).toBe(
       'Strong positive correlation with sleep (r = 0.82).',
