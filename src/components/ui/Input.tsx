@@ -12,7 +12,7 @@ import {
 
 import { Feather } from '@react-native-vector-icons/feather/static';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { Typography } from './Typography';
 
@@ -39,7 +39,7 @@ export const TextInput = ({
   onFocus,
   onBlur,
   editable = true,
-  noSpaces = false,
+  noSpaces: _noSpaces = false,
   containerStyle,
   size = 'md',
   prominentLabel,

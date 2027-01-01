@@ -7,9 +7,8 @@ import {
   BottomSheetModal,
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { Typography } from './Typography';
 
@@ -41,7 +40,6 @@ export const BottomSheet = forwardRef<BottomSheetModal, BottomSheetProps>(
     ref,
   ) => {
     const { theme } = useTheme();
-    const insets = useSafeAreaInsets();
     const snapPoints = useMemo(
       () => propSnapPoints || ['50%'],
       [propSnapPoints],

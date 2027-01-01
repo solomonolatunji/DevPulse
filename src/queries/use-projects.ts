@@ -1,11 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 
 export function useProjects() {
   const query = useInfiniteQuery({
     queryKey: ['projects'],
-    queryFn: ({ pageParam = 1 }) => wakaService.getProjects(pageParam),
+    queryFn: ({ pageParam = 1 }) => wakaApi.getProjects(pageParam),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       if (lastPage.page < (lastPage.total_pages || 1)) {

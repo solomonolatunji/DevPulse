@@ -1,4 +1,4 @@
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 export const useShareTheme = () => {
   const { isDark, theme } = useTheme();

@@ -53,7 +53,6 @@ export default function LanguageChart({
 
     let currentAngle = -Math.PI / 2;
     const center = SIZE / 2;
-    const strokeWidth = 20;
     const gapAngle = 0.05;
 
     return chartData.map((d) => {
@@ -146,8 +145,8 @@ export default function LanguageChart({
             { backgroundColor: theme.colors.surfaceSubtle },
           ]}
         >
-          {data.map((l, index) => (
-            <View key={l.name} style={styles.languageRow}>
+          {data.map((language) => (
+            <View key={language.name} style={styles.languageRow}>
               <View style={styles.languageInfo}>
                 <Typography
                   variant="caption"
@@ -155,20 +154,20 @@ export default function LanguageChart({
                   color={theme.colors.primary}
                   style={styles.percent}
                 >
-                  {Math.round(l.percent)}%
+                  {Math.round(language.percent)}%
                 </Typography>
                 <View
                   style={[
                     styles.dot,
-                    { backgroundColor: getLanguageColor(l.name) },
+                    { backgroundColor: getLanguageColor(language.name) },
                   ]}
                 />
                 <Typography variant="body" weight="medium">
-                  {l.name}
+                  {language.name}
                 </Typography>
               </View>
               <Typography variant="body" weight="bold">
-                {l.text.toLowerCase()}
+                {language.text.toLowerCase()}
               </Typography>
             </View>
           ))}

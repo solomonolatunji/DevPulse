@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { WakaTimeSummaries } from '@/interfaces';
 import { useOrganizationStore } from '@/store';
 
@@ -25,7 +25,7 @@ export function useSummaries(start: Date, end: Date) {
           },
         } as WakaTimeSummaries);
       }
-      return wakaService.getSummaries(startStr, endStr);
+      return wakaApi.getSummaries(startStr, endStr);
     },
     staleTime: 2 * 60 * 1000,
     refetchInterval: 2 * 60 * 1000,

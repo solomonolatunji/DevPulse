@@ -4,10 +4,10 @@ import { View } from 'react-native';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
-import { AuthService } from '@/api';
+import { authApi } from '@/api';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { useTheme } from '@/hooks/useTheme';
-import { useAuthStore } from '@/store/useAuthStore';
+import { useTheme } from '@/hooks/use-theme';
+import { useAuthStore } from '@/store/auth.store';
 import { toastError, toastSuccess } from '@/utilities/toast';
 
 const exchangingCodes = new Set<string>();
@@ -25,7 +25,7 @@ export default function AuthRedirectScreen() {
   const handleExchange = useCallback(
     async (authCode: string) => {
       try {
-        const data = await AuthService.exchangeCodeForToken(authCode);
+        const data = await authApi.exchangeCodeForToken(authCode);
 
         const expiresIn = data.expires_in
           ? parseInt(String(data.expires_in), 10)

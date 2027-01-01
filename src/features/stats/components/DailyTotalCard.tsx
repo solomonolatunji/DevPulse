@@ -18,7 +18,7 @@ export const DailyTotalCard = ({
   isPositiveDiff,
   diffColor,
 }: DailyTotalCardProps) => {
-  const { theme, isDark } = useTheme();
+  const { theme } = useTheme();
 
   return (
     <Card

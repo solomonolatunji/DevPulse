@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 
 export function useUserAgents() {
   return useQuery({
     queryKey: ['userAgents'],
-    queryFn: () => wakaService.getUserAgents(),
+    queryFn: () => wakaApi.getUserAgents(),
     staleTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
   });

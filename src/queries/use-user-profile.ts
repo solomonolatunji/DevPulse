@@ -2,9 +2,9 @@ import { useCallback, useMemo, useState } from 'react';
 
 import { LeaderboardUser, WakaTimeLanguage } from '@/interfaces';
 
-import { useLeaderboard } from './useLeaderboard';
-import { useStats } from './useStats';
-import { useUser } from './useUser';
+import { useLeaderboard } from './use-leaderboard';
+import { useStats } from './use-stats';
+import { useUser } from './use-user';
 
 export function useUserProfile(id: string) {
   const {

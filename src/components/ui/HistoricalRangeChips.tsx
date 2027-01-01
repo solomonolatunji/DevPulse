@@ -6,7 +6,7 @@ import {
   getHistoricalRangeOptions,
   type StatsRange,
 } from '@/constants/wakatime';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { Typography } from './Typography';
 

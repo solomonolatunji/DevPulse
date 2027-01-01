@@ -2,11 +2,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { Feather } from '@react-native-vector-icons/feather/static';
 
-import { useRouter } from 'expo-router';
-
 import { Card } from '@/components/ui/Card';
 import { Typography } from '@/components/ui/Typography';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 import { WakaTimeProject } from '@/interfaces/project';
 import { commonStyles } from '@/theme';
 
@@ -17,7 +15,6 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ item, allTimeText }: ProjectCardProps) => {
   const { theme } = useTheme();
-  const router = useRouter();
 
   const styles = StyleSheet.create({
     projectCard: {

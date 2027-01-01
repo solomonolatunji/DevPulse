@@ -25,7 +25,7 @@ import {
   scheduleSmartDailyReminders,
   setupNotificationHandler,
 } from '@/utilities';
-import '@/utilities/webStorageShim';
+import '@/utilities/web-storage-shim';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -73,7 +73,11 @@ function TelemetryBridge() {
       await telemetryService.initTelemetry();
 
       if (isMounted) {
-        telemetryService.trackScreen(pathname, params);
+        const parsedParams = JSON.parse(serializedParams) as Record<
+          string,
+          string | string[] | undefined
+        >;
+        telemetryService.trackScreen(pathname, parsedParams);
       }
     };
 

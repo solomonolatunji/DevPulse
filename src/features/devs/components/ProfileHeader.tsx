@@ -4,10 +4,10 @@ import { Feather } from '@react-native-vector-icons/feather/static';
 
 import { Avatar, Typography } from '@/components';
 import { useTheme } from '@/hooks';
-import { LeaderboardUserProfile, User } from '@/interfaces';
+import { LeaderboardUserProfile, WakaTimeUser } from '@/interfaces';
 
 interface ProfileHeaderProps {
-  user: User['data'] | LeaderboardUserProfile;
+  user: WakaTimeUser['data'] | LeaderboardUserProfile;
   rank: number | string | null;
   isSelf: boolean;
 }

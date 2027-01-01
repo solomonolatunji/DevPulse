@@ -1,9 +1,16 @@
 # Testing Guide
 
-### Unit Tests
+DevPulse uses **Vitest** (`vitest.config.mts`) with **`vitest-expo`** (Expo SDK 58 / React Native 0.88).
 
-Run unit tests with `npm test` or `yarn test`.
+## Commands
 
-### E2E Tests with Maestro
+```bash
+npm test         # Single CI-style run (vitest run)
+npm run test:watch
+```
 
-Run Maestro flows: `maestro test .maestro/flows/`.
+## Conventions
+
+- Place unit tests under `tests/*.test.{ts,tsx}`.
+- Import test helpers explicitly from `vitest` (`import { describe, expect, it, vi } from 'vitest';`).
+- Path aliases (`@/*`, `@widgets/*`, `@assets/*`, `@<feature>/*`) match `tsconfig.json`.

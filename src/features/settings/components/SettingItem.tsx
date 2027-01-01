@@ -3,7 +3,7 @@ import { StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@react-native-vector-icons/feather/static';
 
 import { Typography } from '@/components/ui/Typography';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface SettingItemProps {
   icon: FeatherIconName;

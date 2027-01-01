@@ -2,7 +2,7 @@ import React from 'react';
 
 import { StyleSheet, View, ViewProps } from 'react-native';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface CardProps extends ViewProps {
   children: React.ReactNode;

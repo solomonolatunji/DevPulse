@@ -71,13 +71,16 @@
             {
               "id": "devpulse_widget",
               "displayName": "DevPulse Stats",
-              "description": "Stay updated with DevPulse activities",
+              "description": "Minimal coding metrics, charts, and daily progress",
               "supportedFamilies": [
                 "systemSmall",
                 "systemMedium",
-                "systemLarge"
+                "systemLarge",
+                "accessoryCircular",
+                "accessoryRectangular",
+                "accessoryInline"
               ],
-              "initialStatePath": "./widgets/initial-state.ios.tsx"
+              "initialStatePath": "./widgets/ios/initial-state.ios.tsx"
             }
           ]
         }
@@ -85,15 +88,16 @@
       [
         "@use-voltra/android-client",
         {
+          "enableNotifications": true,
           "widgets": [
             {
               "id": "devpulse_widget",
               "displayName": "DevPulse Stats",
-              "description": "Stay updated with DevPulse activities",
+              "description": "Minimal coding metrics, charts, and daily progress",
               "targetCellWidth": 2,
               "targetCellHeight": 2,
               "widgetCategory": "home_screen|keyguard",
-              "initialStatePath": "./widgets/initial-state.android.tsx",
+              "initialStatePath": "./widgets/android/initial-state.android.tsx",
               "previewImage": "./assets/widgets/devpulse-preview.png"
             }
           ]

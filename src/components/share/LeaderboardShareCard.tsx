@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Feather } from '@react-native-vector-icons/feather/static';
 
-import { useShareTheme } from '@/hooks/useShareTheme';
+import { useShareTheme } from '@/hooks/use-share-theme';
 import { LeaderboardUser } from '@/interfaces/leaderboard';
 
 import { ShareCardWrapper } from './ShareCardWrapper';
@@ -39,8 +39,7 @@ export const LeaderboardShareCard = forwardRef<
     },
     ref,
   ) => {
-    const { textColor, mutedColor, surfaceColor, theme, isDark } =
-      useShareTheme();
+    const { textColor, mutedColor, surfaceColor, theme } = useShareTheme();
 
     const goldColor = '#F59E0B';
     const silverColor = '#9CA3AF';

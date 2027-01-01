@@ -27,7 +27,11 @@ export default function SessionHistoryScreen() {
   const [refreshing, setRefreshing] = useState(false);
 
   const [today, setToday] = useState(() => new Date());
-  const todayStr = useRef(format(new Date(), 'yyyy-MM-dd'));
+  const todayStr = useRef('');
+
+  useEffect(() => {
+    todayStr.current = format(today, 'yyyy-MM-dd');
+  }, [today]);
 
   const refreshIfNewDay = useCallback(() => {
     const now = new Date();

@@ -2,25 +2,25 @@ import { useMemo } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { generateDeterministicColor } from '@/utilities/colors';
 
 export function useMetadata() {
   const languagesQuery = useQuery({
     queryKey: ['languages'],
-    queryFn: () => wakaService.getProgramLanguages(),
+    queryFn: () => wakaApi.getProgramLanguages(),
     staleTime: 24 * 60 * 60 * 1000, // 24 hours
   });
 
   const editorsQuery = useQuery({
     queryKey: ['editors'],
-    queryFn: () => wakaService.getEditors(),
+    queryFn: () => wakaApi.getEditors(),
     staleTime: 24 * 60 * 60 * 1000, // 24 hours
   });
 
   const machinesQuery = useQuery({
     queryKey: ['machines'],
-    queryFn: () => wakaService.getMachineNames(),
+    queryFn: () => wakaApi.getMachineNames(),
     staleTime: 24 * 60 * 60 * 1000, // 24 hours
   });
 

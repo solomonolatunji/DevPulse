@@ -4,7 +4,7 @@ import { Feather } from '@react-native-vector-icons/feather/static';
 
 import { router } from 'expo-router';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface BackButtonProps {
   onPress?: () => void;

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
 import { Feather } from '@react-native-vector-icons/feather/static';
@@ -54,7 +56,8 @@ export const MonthlyCalendarCard = ({
   const { theme, isDark } = useTheme();
   const router = useRouter();
 
-  const isCurrentMonth = isSameMonth(monthDate, new Date());
+  const [now] = useState(() => new Date());
+  const isCurrentMonth = isSameMonth(monthDate, now);
 
   const start = startOfMonth(monthDate);
   const end = endOfMonth(monthDate);
@@ -70,7 +73,7 @@ export const MonthlyCalendarCard = ({
     week[i] = null;
   }
 
-  calendarDays.forEach((day, index) => {
+  calendarDays.forEach((day) => {
     const dayOfWeek = getDay(day);
     if (dayOfWeek === 0 && week.some((d) => d !== null)) {
       weeks.push([...week]);

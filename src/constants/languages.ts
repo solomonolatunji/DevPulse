@@ -10,6 +10,6 @@ const DEFAULT_COLOR = '#6e7681';
  * Returns a default gray color if the language is not mapped.
  * Note: Components should ideally use useMetadata() for dynamic colors.
  */
-export const getLanguageColor = (languageName: string): string => {
+export const getLanguageColor = (_languageName: string): string => {
   return DEFAULT_COLOR;
 };

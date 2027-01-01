@@ -12,7 +12,7 @@ import {
 import { BottomSheetFlatList, BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Feather } from '@react-native-vector-icons/feather/static';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { BottomSheet } from './BottomSheet';
 import { Typography } from './Typography';

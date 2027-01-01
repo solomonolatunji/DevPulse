@@ -2,7 +2,7 @@ import { makeRedirectUri } from 'expo-auth-session';
 
 import { config } from '@/utilities/config';
 
-export const AuthConfig = {
+export const AUTH_CONFIG = {
   clientId: config.WAKATIME_APP_ID,
   clientSecret: config.WAKATIME_APP_SECRET,
   redirectUri: makeRedirectUri({

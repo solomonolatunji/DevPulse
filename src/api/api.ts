@@ -1,8 +1,8 @@
-import { useAuthStore } from '@/store/useAuthStore';
+import { useAuthStore } from '@/store/auth.store';
 import { config } from '@/utilities/config';
 import { WakaTimeApiError } from '@/utilities/errors';
 
-import { AuthService } from './auth-api';
+import { authApi } from './auth-api';
 import {
   attachRequestHeadersInterceptor,
   buildAuthHeaders,
@@ -73,7 +73,7 @@ export async function fetchWithAuth<T>(
     }
 
     try {
-      const refreshData = await AuthService.refreshToken(currentRefreshToken);
+      const refreshData = await authApi.refreshToken(currentRefreshToken);
 
       setTokens(
         refreshData.access_token,

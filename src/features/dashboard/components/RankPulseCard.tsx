@@ -18,7 +18,7 @@ import { useRouter } from 'expo-router';
 
 import { Typography } from '@/components/ui/Typography';
 import { COUNTRIES } from '@/constants/countries';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 import { useLeaderboard, useUser } from '@/queries';
 
 export const RankPulseCard = () => {

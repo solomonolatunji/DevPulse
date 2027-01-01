@@ -1,9 +1,9 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { useLeaderboardStore, useOrganizationStore } from '@/store';
 
-import { useUser } from './useUser';
+import { useUser } from './use-user';
 
 export function useLeaderboard() {
   const { selectedCountry, boardType } = useLeaderboardStore();
@@ -18,7 +18,7 @@ export function useLeaderboard() {
   const leaderboardQuery = useInfiniteQuery({
     queryKey: ['leaderboard', selectedCountry, boardType, orgId],
     queryFn: ({ pageParam = 1 }) =>
-      wakaService.getLeaderboard(undefined, countryCode, pageParam, boardType),
+      wakaApi.getLeaderboard(undefined, countryCode, pageParam, boardType),
     enabled: isOrganizationLeaderboardAvailable,
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
@@ -34,7 +34,7 @@ export function useLeaderboard() {
   const ranksQuery = useQuery({
     queryKey: ['userRanksTimeBase', userCountry, orgId],
     queryFn: async () => {
-      const globalResponse = await wakaService.getLeaderboard(
+      const globalResponse = await wakaApi.getLeaderboard(
         undefined,
         undefined,
         undefined,
@@ -45,7 +45,7 @@ export function useLeaderboard() {
       let countryResponse = undefined;
       let countryRank;
       if (userCountry) {
-        countryResponse = await wakaService.getLeaderboard(
+        countryResponse = await wakaApi.getLeaderboard(
           undefined,
           userCountry,
           undefined,

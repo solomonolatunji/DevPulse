@@ -7,7 +7,7 @@ import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Typography } from '@/components/ui/Typography';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface HeaderAction {
   icon: MaterialDesignIconName;

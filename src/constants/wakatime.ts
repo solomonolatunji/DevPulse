@@ -12,7 +12,9 @@ export type PresetStatsRange = `${WakaTimePresetRange}`;
 export type WakaTimeYearRange = `${number}`;
 export type WakaTimeMonthRange = `${number}-${number}`;
 export type StatsRange =
-  PresetStatsRange | WakaTimeYearRange | WakaTimeMonthRange;
+  | PresetStatsRange
+  | WakaTimeYearRange
+  | WakaTimeMonthRange;
 
 const YEAR_REGEX = /^\d{4}$/;
 const MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;

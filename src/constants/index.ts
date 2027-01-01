@@ -7,7 +7,7 @@ export * from './editors';
 export * from './goals';
 export * from './languages';
 export * from './messages';
-export * from './operatingSystems';
+export * from './operating-systems';
 export * from './time';
 export * from './wakatime';
 export * from './workstations';

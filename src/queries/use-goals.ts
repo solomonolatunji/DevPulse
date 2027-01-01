@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api';
+import { wakaApi } from '@/api';
 import { WakaTimeGoalsResponse } from '@/interfaces';
 
 export function useGoals() {
   const query = useQuery<WakaTimeGoalsResponse>({
     queryKey: ['goals'],
-    queryFn: () => wakaService.getGoals(),
+    queryFn: () => wakaApi.getGoals(),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,

@@ -1,17 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { format, startOfDay } from 'date-fns';
 
-import { wakaService } from '@/api';
+import { wakaApi } from '@/api';
 import { WakaTimeDuration } from '@/interfaces';
 import { getProjectColor } from '@/utilities';
 
-export function useDurations(date: Date = new Date()) {
+export function useDurations(date: Date) {
   const dateStr = format(date, 'yyyy-MM-dd');
 
   const query = useQuery({
     queryKey: ['durations', dateStr],
     queryFn: async () => {
-      const response = await wakaService.getDurations(dateStr);
+      const response = await wakaApi.getDurations(dateStr);
       if (!response || !Array.isArray(response.data)) return [];
 
       const dayStart = startOfDay(date).getTime() / 1000;

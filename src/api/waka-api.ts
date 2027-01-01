@@ -1,6 +1,6 @@
 import {
   CreateDataDumpPayload,
-  User,
+  WakaTimeUser,
   WakaTimeAllTime,
   WakaTimeCommitsResponse,
   WakaTimeDataDump,
@@ -25,7 +25,7 @@ import {
 
 import { fetchWithAuth } from './api';
 
-export const wakaService = {
+export const wakaApi = {
   getStats: (range: string = 'last_7_days'): Promise<WakaTimeStats> =>
     fetchWithAuth<WakaTimeStats>(`/users/current/stats/${range}`),
 
@@ -42,7 +42,8 @@ export const wakaService = {
     );
   },
 
-  getUser: (): Promise<User> => fetchWithAuth<User>('/users/current'),
+  getUser: (): Promise<WakaTimeUser> =>
+    fetchWithAuth<WakaTimeUser>('/users/current'),
 
   getProjects: (page?: number): Promise<WakaTimeProjectsResponse> => {
     const params = new URLSearchParams();

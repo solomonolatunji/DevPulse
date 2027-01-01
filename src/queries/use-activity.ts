@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 
 export function useActivity(date: string) {
   const query = useQuery({
     queryKey: ['heartbeats', date],
-    queryFn: () => wakaService.getHeartbeats(date),
+    queryFn: () => wakaApi.getHeartbeats(date),
     staleTime: 5 * 60 * 1000, // 5 minutes
     enabled: !!date,
   });

@@ -1,13 +1,8 @@
-import { useMemo } from 'react';
-
 import { View } from 'react-native';
-
-import { createAvatar } from '@dicebear/core';
-import * as personas from '@dicebear/personas';
 
 import { Image, type ImageProps } from 'expo-image';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface AvatarProps {
   source?: ImageProps['source'];
@@ -17,26 +12,8 @@ interface AvatarProps {
   textColor?: string;
 }
 
-export const Avatar = ({
-  source,
-  initials: initialsSeed,
-  size = 40,
-  altColor,
-}: AvatarProps) => {
+export const Avatar = ({ source, size = 40, altColor }: AvatarProps) => {
   const { theme } = useTheme();
-
-  const avatarSvg = useMemo(() => {
-    if (source) return null;
-
-    const bgColor = (altColor || theme.colors.primary).replace('#', '');
-
-    const avatar = createAvatar(personas, {
-      seed: initialsSeed || 'User',
-      backgroundColor: [bgColor],
-    });
-
-    return avatar.toString();
-  }, [source, initialsSeed, altColor, theme.colors.primary]);
 
   return (
     <View

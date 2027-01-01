@@ -6,7 +6,7 @@ import { Image, type ImageProps } from 'expo-image';
 
 import { useTheme } from '@/hooks';
 import { useUser } from '@/queries';
-import { useAuthStore } from '@/store/useAuthStore';
+import { useAuthStore } from '@/store/auth.store';
 
 const defaultIcon = require('@assets/images/icon.png') as ImageProps['source'];
 

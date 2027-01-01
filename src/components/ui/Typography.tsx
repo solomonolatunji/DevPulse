@@ -1,6 +1,6 @@
 import { Platform, Text, TextProps } from 'react-native';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 type TypographyVariant =
   | 'display'

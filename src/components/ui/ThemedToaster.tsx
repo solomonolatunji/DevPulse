@@ -1,6 +1,6 @@
 import { Toaster } from 'sonner-native';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 export const ThemedToaster = () => {
   const { isDark } = useTheme();

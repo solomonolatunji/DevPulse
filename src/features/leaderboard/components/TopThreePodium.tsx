@@ -7,7 +7,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { useRouter } from 'expo-router';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { Avatar } from '@/components';
 import { Typography } from '@/components/ui/Typography';
 import { useTheme } from '@/hooks';
@@ -35,7 +35,7 @@ export const TopThreePodium = ({
   const handleUserPress = (userId: string) => {
     queryClient.prefetchQuery({
       queryKey: ['stats', 'last_7_days', undefined],
-      queryFn: () => wakaService.getStats('last_7_days'),
+      queryFn: () => wakaApi.getStats('last_7_days'),
       staleTime: 2 * 60 * 1000,
     });
     router.push(`/user/${userId}`);

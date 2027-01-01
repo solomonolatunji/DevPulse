@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
 
 import { InitialLoader } from '@/components/ui/InitialLoader';
-import { useAuthStore } from '@/store/useAuthStore';
+import { useAuthStore } from '@/store/auth.store';
 
 export default function Index() {
   const { isAuthenticated, hasHydrated } = useAuthStore();

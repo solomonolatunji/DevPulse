@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { ActivityIndicator, Animated, View, ViewStyle } from 'react-native';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { Typography } from './Typography';
 

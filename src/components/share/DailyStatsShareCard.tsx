@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Feather } from '@react-native-vector-icons/feather/static';
 
-import { useShareTheme } from '@/hooks/useShareTheme';
+import { useShareTheme } from '@/hooks/use-share-theme';
 
 import { ShareCardWrapper } from './ShareCardWrapper';
 import { Typography } from '../ui/Typography';

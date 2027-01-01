@@ -9,13 +9,13 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 
-import { AuthService } from '@/api/auth-api';
+import { authApi } from '@/api/auth-api';
 import { Button } from '@/components/ui/Button';
 import { TextInput } from '@/components/ui/Input';
 import { Typography } from '@/components/ui/Typography';
-import { AuthConfig } from '@/constants/auth';
+import { AUTH_CONFIG } from '@/constants/auth';
 import { useTheme } from '@/hooks';
-import { useAuthStore } from '@/store/useAuthStore';
+import { useAuthStore } from '@/store/auth.store';
 import { toastError, toastSuccess } from '@/utilities/toast';
 
 export function LoginForm() {
@@ -30,7 +30,7 @@ export function LoginForm() {
 
     setIsValidatingKey(true);
     try {
-      const isValid = await AuthService.validateApiKey(apiKey.trim());
+      const isValid = await authApi.validateApiKey(apiKey.trim());
       if (isValid) {
         setTokens(apiKey.trim(), null, null, 'basic');
         toastSuccess('Login Successful', 'Welcome back!');
@@ -38,7 +38,7 @@ export function LoginForm() {
       } else {
         toastError('Invalid API Key', 'Please check your key and try again.');
       }
-    } catch (error) {
+    } catch {
       toastError('Login Failed', 'An error occurred during validation.');
     } finally {
       setIsValidatingKey(false);
@@ -51,11 +51,11 @@ export function LoginForm() {
 
   const [request, response, promptAsync] = useAuthRequest(
     {
-      clientId: AuthConfig.clientId,
-      scopes: AuthConfig.scopes,
-      redirectUri: AuthConfig.redirectUri,
+      clientId: AUTH_CONFIG.clientId,
+      scopes: AUTH_CONFIG.scopes,
+      redirectUri: AUTH_CONFIG.redirectUri,
     },
-    AuthConfig.discovery,
+    AUTH_CONFIG.discovery,
   );
 
   useEffect(() => {
@@ -126,7 +126,7 @@ export function LoginForm() {
             }
           }}
           disabled={!request}
-          loading={!request && AuthConfig.clientId !== undefined}
+          loading={!request && AUTH_CONFIG.clientId !== undefined}
           leftIcon={
             <MaterialDesignIcons
               name="github"

@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 
 export function useUser() {
   const query = useQuery({
     queryKey: ['user'],
-    queryFn: () => wakaService.getUser(),
+    queryFn: () => wakaApi.getUser(),
     staleTime: 30 * 60 * 1000, // 30 minutes
   });
 

@@ -7,12 +7,22 @@ import {
   ScrollView,
 } from 'react-native';
 
-import { endOfMonth, format, startOfMonth } from 'date-fns';
+import { endOfMonth, format, startOfMonth, subDays } from 'date-fns';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useRouter } from 'expo-router';
 
-import { BestDayCard, AIProductivityCard } from '@/components';
+import {
+  useAllTime,
+  useGoals,
+  useMetadata,
+  useStats,
+  useStatusBarToday,
+  useSummaries,
+  useUser,
+} from '@/queries';
+
+import { AIProductivityCard, BestDayCard } from '@/components';
 import { DashboardSkeleton } from '@/components/skeletons';
 import { useTheme, useWidgetSync } from '@/hooks';
 import {
@@ -20,22 +30,14 @@ import {
   WakaTimeSummary,
   WakaTimeSummaryItem,
 } from '@/interfaces';
-import {
-  useAllTime,
-  useMetadata,
-  useStats,
-  useStatusBarToday,
-  useSummaries,
-  useUser,
-} from '@/queries';
+import { settingsService } from '@/lib';
 import { useOrganizationStore } from '@/store';
 import { dashboardStyles as styles } from '@/theme/styles/dashboard';
-import {
-  calculateDailyAveragePercent,
-  formatCompactDuration,
-  formatDuration,
-} from '@/utilities';
-import { getProjectColor } from '@/utilities/projectColors';
+import { calculateDailyAveragePercent, formatDuration } from '@/utilities';
+import { getProjectColor } from '@/utilities/project-colors';
+import { buildWidgetStatsPayload } from '@/utilities/widget-stats';
+import { DEFAULT_WIDGET_CONFIG } from '@widgets/shared/widget.constants';
+import type { WidgetConfig } from '@widgets/shared/widget.interface';
 
 import {
   DailyProgressCard,
@@ -59,7 +61,26 @@ export default function Dashboard() {
   } = useAllTime();
 
   const [today, setToday] = useState(() => new Date());
-  const todayStr = useRef(format(new Date(), 'yyyy-MM-dd'));
+  const todayStr = useRef('');
+  const [widgetConfig, setWidgetConfig] = useState<WidgetConfig>(
+    DEFAULT_WIDGET_CONFIG,
+  );
+
+  useEffect(() => {
+    todayStr.current = format(today, 'yyyy-MM-dd');
+  }, [today]);
+
+  useEffect(() => {
+    let active = true;
+    void settingsService.getSettings().then((savedSettings) => {
+      if (active) {
+        setWidgetConfig(savedSettings.widgetConfig);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const refreshIfNewDay = useCallback(() => {
     const now = new Date();
@@ -74,6 +95,7 @@ export default function Dashboard() {
 
   const startMonth = useMemo(() => startOfMonth(viewingMonth), [viewingMonth]);
   const endMonth = useMemo(() => endOfMonth(viewingMonth), [viewingMonth]);
+  const weekStart = useMemo(() => subDays(today, 6), [today]);
 
   const {
     data: stats,
@@ -81,6 +103,8 @@ export default function Dashboard() {
     refetch: refetchStats,
     isRefetching: isStatsRefetching,
   } = useStats('last_7_days');
+
+  const { data: goals } = useGoals();
 
   const {
     data: statusBarToday,
@@ -94,6 +118,11 @@ export default function Dashboard() {
     isLoading: todayLoading,
   } = useSummaries(today, today);
 
+  const { data: weekSummaries, refetch: refetchWeek } = useSummaries(
+    weekStart,
+    today,
+  );
+
   const {
     data: monthSummaries,
     refetch: refetchMonth,
@@ -105,12 +134,17 @@ export default function Dashboard() {
     void refetchAllTime();
     void refetchStatusBar();
     void refetchToday();
+    void refetchWeek();
     void refetchMonth();
+    void settingsService.getSettings().then((savedSettings) => {
+      setWidgetConfig(savedSettings.widgetConfig);
+    });
   }, [
     refetchStats,
     refetchAllTime,
     refetchStatusBar,
     refetchToday,
+    refetchWeek,
     refetchMonth,
   ]);
 
@@ -133,7 +167,6 @@ export default function Dashboard() {
     isStatsRefetching;
 
   const dailyAverage = stats?.data?.daily_average || 0;
-
   const totalTimeDisplay = allTimeData?.data?.text || '0 HRS 0 MINS';
   const totalProjects = stats?.data?.projects?.length || 0;
 
@@ -166,12 +199,7 @@ export default function Dashboard() {
       const absDiff = Math.abs(diff);
       const h = Math.floor(absDiff / 3600);
       const m = Math.floor((absDiff % 3600) / 60);
-
-      if (h > 0) {
-        goalDiffText = `${sign}${h}h ${m}m`;
-      } else {
-        goalDiffText = `${sign}${m}m`;
-      }
+      goalDiffText = h > 0 ? `${sign}${h}h ${m}m` : `${sign}${m}m`;
     }
 
     const projects = (todayData?.projects || [])
@@ -183,22 +211,26 @@ export default function Dashboard() {
         percent: project.percent || 0,
       }));
 
-    const topLanguage = todayData?.languages?.[0]
-      ? {
-          name: todayData.languages[0].name,
-          percent: todayData.languages[0].percent,
-          color: getLanguageColor(todayData.languages[0].name),
-        }
-      : undefined;
-
-    const topProject = projects[0]
-      ? {
-          name: projects[0].name,
-          text: formatCompactDuration(
-            todayData?.projects?.[0]?.total_seconds || 0,
-          ),
-          color: projects[0].color,
-        }
+    const widgetPayload = todayData
+      ? buildWidgetStatsPayload({
+          summary: todayData,
+          dailyAverageSeconds: dailyAverage,
+          theme: {
+            background: theme.colors.background,
+            surface: theme.colors.surface,
+            surfaceSubtle: theme.colors.surfaceSubtle,
+            border: theme.colors.border,
+            text: theme.colors.text,
+            textSecondary: theme.colors.textSecondary,
+            primary: theme.colors.primary,
+          },
+          weeklySummaries: weekSummaries?.data,
+          stats: stats?.data,
+          goals: goals?.data,
+          config: widgetConfig,
+          resolveLanguageColor: getLanguageColor,
+          resolveProjectColor: getProjectColor,
+        })
       : undefined;
 
     return {
@@ -206,25 +238,15 @@ export default function Dashboard() {
       todayPercent: percent,
       todayGoalDiffText: goalDiffText,
       latestProjects: projects,
-      statsForWidget: {
-        todayTotalText: text,
-        todayPercent: percent,
-        theme: {
-          background: theme.colors.background,
-          surface: theme.colors.surface,
-          surfaceSubtle: theme.colors.surfaceSubtle,
-          border: theme.colors.border,
-          text: theme.colors.text,
-          textSecondary: theme.colors.textSecondary,
-          primary: theme.colors.primary,
-        },
-        topLanguage,
-        topProject,
-      },
+      statsForWidget: widgetPayload,
     };
   }, [
     statusBarToday,
     todaySummaries,
+    weekSummaries,
+    stats,
+    goals,
+    widgetConfig,
     dailyAverage,
     getLanguageColor,
     theme.colors,
@@ -232,7 +254,6 @@ export default function Dashboard() {
 
   useWidgetSync(statsForWidget, !selectedOrganization);
 
-  const todayProjects = latestProjects;
   const monthTotal = monthSummaries?.cumulative_total?.text || '0 hrs 0 mins';
 
   const handlePrevMonth = () => {
@@ -314,7 +335,7 @@ export default function Dashboard() {
         />
         <DailyProgressCard
           totalTime={todayTotal}
-          projects={todayProjects}
+          projects={latestProjects}
           percent={todayPercent}
           goalDiffText={todayGoalDiffText}
           avgDiff={todayGoalDiffText}

@@ -3,13 +3,11 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { Avatar, Typography } from '@/components';
-import { useTheme } from '@/hooks';
 import { useUser } from '@/queries';
 
 import { OrganizationSwitcher } from './OrganizationSwitcher';
 
 export const DashboardHeader = () => {
-  const { theme } = useTheme();
   const router = useRouter();
   const { data: user } = useUser();
 

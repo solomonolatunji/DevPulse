@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { WakaTimeOrganization } from '@/interfaces/organization';
 import { asyncStorage } from '@/utilities/storage';
 
@@ -17,7 +17,7 @@ interface OrganizationState {
 
 export const useOrganizationStore = create<OrganizationState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       organizations: [],
       selectedOrganization: null,
       isLoading: false,
@@ -26,7 +26,7 @@ export const useOrganizationStore = create<OrganizationState>()(
       fetchOrganizations: async () => {
         set({ isLoading: true, error: null });
         try {
-          const response = await wakaService.getOrganizations();
+          const response = await wakaApi.getOrganizations();
           set({
             organizations: response.data,
             isLoading: false,

@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import type { CreateDataDumpPayload } from '@/interfaces';
 
 export function useDataDumps() {
   return useQuery({
     queryKey: ['dataDumps'],
-    queryFn: () => wakaService.getDataDumps(),
+    queryFn: () => wakaApi.getDataDumps(),
     staleTime: 60 * 1000,
     refetchInterval: (query) => {
       const hasProcessing = query.state.data?.data?.some(
@@ -22,7 +22,7 @@ export function useCreateDataDump() {
 
   return useMutation({
     mutationFn: (payload: CreateDataDumpPayload) =>
-      wakaService.createDataDump(payload),
+      wakaApi.createDataDump(payload),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['dataDumps'] });
     },

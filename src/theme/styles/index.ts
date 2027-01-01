@@ -5,4 +5,4 @@ export * from './leaderboard';
 export * from './projects';
 export * from './sessions';
 export * from './settings';
-export * from './userProfile';
+export * from './user-profile';

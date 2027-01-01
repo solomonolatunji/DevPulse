@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { type StatsRange } from '@/constants/wakatime';
 import { useOrganizationStore } from '@/store';
 import { VALID_TIME_RANGES } from '@/utilities';
@@ -19,9 +19,9 @@ export function useStats(range: StatsRange = 'last_7_days') {
     queryKey: ['stats', range, orgId],
     queryFn: () => {
       if (orgId) {
-        return wakaService.getOrgStats(orgId, range);
+        return wakaApi.getOrgStats(orgId, range);
       }
-      return wakaService.getStats(range);
+      return wakaApi.getStats(range);
     },
     staleTime: 2 * 60 * 1000,
     refetchInterval: 2 * 60 * 1000,
@@ -37,7 +37,7 @@ export function useStats(range: StatsRange = 'last_7_days') {
         void queryClient.prefetchQuery({
           queryKey: ['stats', r, orgId],
           queryFn: () =>
-            orgId ? wakaService.getOrgStats(orgId, r) : wakaService.getStats(r),
+            orgId ? wakaApi.getOrgStats(orgId, r) : wakaApi.getStats(r),
           staleTime: PREFETCH_STALE_TIME,
         });
       });

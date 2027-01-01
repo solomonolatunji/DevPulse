@@ -10,7 +10,7 @@ import {
 
 import { Typography } from '@/components/ui/Typography';
 import { STATS_RANGES, StatsRange } from '@/constants/wakatime';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 export type TimeRange = StatsRange;
 

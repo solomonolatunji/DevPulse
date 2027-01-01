@@ -6,7 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { useRouter } from 'expo-router';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { Avatar, Card, Typography } from '@/components';
 import { useTheme } from '@/hooks';
 import { LeaderboardUser } from '@/interfaces/leaderboard';
@@ -62,7 +62,7 @@ export const LeaderboardItem = ({
   const handlePress = useCallback(() => {
     queryClient.prefetchQuery({
       queryKey: ['stats', 'last_7_days', undefined],
-      queryFn: () => wakaService.getStats('last_7_days'),
+      queryFn: () => wakaApi.getStats('last_7_days'),
       staleTime: 2 * 60 * 1000,
     });
     router.push(`/user/${item.user.id}`);

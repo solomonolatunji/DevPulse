@@ -8,7 +8,7 @@ import { Feather } from '@react-native-vector-icons/feather/static';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
 import { Typography } from '@/components/ui/Typography';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface LogoutBottomSheetProps {
   onConfirm: () => void;

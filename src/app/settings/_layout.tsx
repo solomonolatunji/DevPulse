@@ -7,6 +7,7 @@ export default function SettingsLayout() {
     <DefaultStackLayout screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="theme" />
+      <Stack.Screen name="widgets" />
       <Stack.Screen name="user-agents" />
       <Stack.Screen name="data-dumps" />
     </DefaultStackLayout>

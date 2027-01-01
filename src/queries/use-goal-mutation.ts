@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { wakaService } from '@/api';
+import { wakaApi } from '@/api';
 import { WakaTimeGoal } from '@/interfaces';
 
 export function useGoalMutation() {
   const queryClient = useQueryClient();
 
   const createGoal = useMutation({
-    mutationFn: (data: Partial<WakaTimeGoal>) => wakaService.createGoal(data),
+    mutationFn: (data: Partial<WakaTimeGoal>) => wakaApi.createGoal(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['goals'] });
     },
@@ -15,14 +15,14 @@ export function useGoalMutation() {
 
   const updateGoal = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Partial<WakaTimeGoal> }) =>
-      wakaService.updateGoal(id, data),
+      wakaApi.updateGoal(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['goals'] });
     },
   });
 
   const deleteGoal = useMutation({
-    mutationFn: (id: string) => wakaService.deleteGoal(id),
+    mutationFn: (id: string) => wakaApi.deleteGoal(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['goals'] });
     },

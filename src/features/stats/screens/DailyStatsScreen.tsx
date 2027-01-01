@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -22,16 +22,17 @@ export default function DailyScreen() {
   const params = useLocalSearchParams<{ date?: string }>();
   const { shareCardRef, handleShare } = useShareScreenshot();
 
+  const [fallbackDate] = useState(() => new Date());
   const selectedDate = useMemo(() => {
     if (params.date) {
       try {
         return parseISO(params.date);
-      } catch (e) {
-        return new Date();
+      } catch {
+        return fallbackDate;
       }
     }
-    return new Date();
-  }, [params.date]);
+    return fallbackDate;
+  }, [params.date, fallbackDate]);
 
   const start = startOfDay(selectedDate);
   const end = endOfDay(selectedDate);

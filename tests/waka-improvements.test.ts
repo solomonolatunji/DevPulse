@@ -1,14 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { AuthConfig } from '@/constants/auth';
+import { AUTH_CONFIG } from '@/constants/auth';
 import {
   getHistoricalRangeOptions,
   getRangeLabel,
   isValidStatsRange,
 } from '@/constants/wakatime';
 import type { WakaTimeSummary } from '@/interfaces/summary';
-import { resolveStatsRange } from '@/utilities/dateUtils';
-import { buildWidgetStatsFromSummary } from '@/utilities/widgetStats';
+import { resolveStatsRange } from '@/utilities/date';
+import { buildWidgetStatsPayload } from '@/utilities/widget-stats';
+import {
+  DEFAULT_WIDGET_CONFIG,
+  resolveHeroMetric,
+} from '@widgets/shared/widget.constants';
 
 vi.mock('expo-auth-session', () => ({
   makeRedirectUri: vi.fn(({ scheme, path }) => `${scheme}://${path}`),
@@ -25,9 +29,61 @@ vi.mock('@/utilities/config', () => ({
   },
 }));
 
-describe('WakaTime API improvements', () => {
+const sampleSummary: WakaTimeSummary = {
+  grand_total: {
+    digital: '2:30',
+    hours: 2,
+    minutes: 30,
+    text: '2 hrs 30 mins',
+    total_seconds: 9000,
+  },
+  range: {
+    date: '2027-01-01',
+    start: '2027-01-01T00:00:00Z',
+    end: '2027-01-01T23:59:59Z',
+    text: 'Today',
+    timezone: 'UTC',
+  },
+  projects: [
+    {
+      name: 'DevPulse',
+      total_seconds: 5400,
+      percent: 60,
+      digital: '1:30',
+      text: '1 hr 30 mins',
+      hours: 1,
+      minutes: 30,
+    },
+  ],
+  languages: [
+    {
+      name: 'TypeScript',
+      total_seconds: 7200,
+      percent: 80,
+      digital: '2:00',
+      text: '2 hrs',
+      hours: 2,
+      minutes: 0,
+    },
+  ],
+  categories: [],
+  editors: [],
+  operating_systems: [],
+};
+
+const widgetTheme = {
+  background: '#000',
+  surface: '#111',
+  surfaceSubtle: '#222',
+  border: '#333',
+  text: '#fff',
+  textSecondary: '#aaa',
+  primary: '#38BDF8',
+};
+
+describe('WakaTime API & Voltra widget improvements', () => {
   it('requests all required OAuth scopes including write_goals and read_orgs', () => {
-    expect(AuthConfig.scopes).toEqual(
+    expect(AUTH_CONFIG.scopes).toEqual(
       expect.arrayContaining([
         'email',
         'read_stats',
@@ -54,7 +110,7 @@ describe('WakaTime API improvements', () => {
     expect(getRangeLabel('2026')).toBe('2026');
 
     const options = getHistoricalRangeOptions(new Date(2027, 0, 1));
-    expect(options.map((o) => o.value)).toEqual([
+    expect(options.map((option) => option.value)).toEqual([
       '2027-01',
       '2026-12',
       '2027',
@@ -62,63 +118,94 @@ describe('WakaTime API improvements', () => {
     ]);
   });
 
-  it('builds widget stats from a status_bar/today summary payload', () => {
-    const summary: WakaTimeSummary = {
-      grand_total: {
-        digital: '2:30',
-        hours: 2,
-        minutes: 30,
-        text: '2 hrs 30 mins',
+  it('builds rich widget payloads with 7-day trend, AI percent, and goal progress', () => {
+    const payload = buildWidgetStatsPayload({
+      summary: sampleSummary,
+      dailyAverageSeconds: 18000,
+      theme: widgetTheme,
+      weeklySummaries: [sampleSummary],
+      stats: {
+        languages: [],
+        editors: [],
+        operating_systems: [],
+        categories: [],
+        machines: [],
+        projects: [],
+        daily_average: 18000,
+        daily_average_including_other_language: 18000,
+        human_readable_daily_average: '5 hrs',
         total_seconds: 9000,
-      },
-      range: {
-        date: '2027-01-01',
-        start: '2027-01-01T00:00:00Z',
-        end: '2027-01-01T23:59:59Z',
-        text: 'Today',
+        human_readable_total: '2 hrs 30 mins',
+        ai_additions: 40,
+        ai_deletions: 10,
+        human_additions: 40,
+        human_deletions: 10,
+        is_up_to_date: true,
+        start: '',
+        end: '',
         timezone: 'UTC',
       },
-      projects: [
+      goals: [
         {
-          name: 'DevPulse',
-          total_seconds: 5400,
-          percent: 60,
-          digital: '1:30',
-          text: '1 hr 30 mins',
-          hours: 1,
-          minutes: 30,
+          id: 'goal-1',
+          title: 'Code 4 hrs daily',
+          short_title: 'Code 4h',
+          type: 'coding',
+          delta: 'day',
+          cumulative_status: 'success',
+          improvement_status: 'success',
+          editors: [],
+          subscribed: false,
+          ignore_days: [],
+          ignore_zero_days: false,
+          is_current_user_owner: true,
+          is_enabled: true,
+          is_inverse: false,
+          is_snoozed: false,
+          is_tweeting: false,
+          languages: [],
+          projects: [],
+          range_text: 'Today',
+          seconds: 14400,
+          status: 'success',
+          average_status: 'success',
+          subscribers: [],
+          created_at: '',
+          chart_data: [
+            {
+              actual_seconds: 10800,
+              goal_seconds: 14400,
+              actual_seconds_text: '3 hrs',
+              goal_seconds_text: '4 hrs',
+              range: {
+                date: '2027-01-01',
+                start: '',
+                end: '',
+                text: 'Today',
+                timezone: 'UTC',
+              },
+              range_status: 'success',
+              range_status_reason: '',
+            },
+          ],
         },
       ],
-      languages: [
-        {
-          name: 'TypeScript',
-          total_seconds: 7200,
-          percent: 80,
-          digital: '2:00',
-          text: '2 hrs',
-          hours: 2,
-          minutes: 0,
-        },
-      ],
-      categories: [],
-      editors: [],
-      operating_systems: [],
-    };
+      config: { ...DEFAULT_WIDGET_CONFIG, primaryMetric: 'goal_progress' },
+    });
 
-    const widgetTheme = {
-      background: '#000',
-      surface: '#111',
-      surfaceSubtle: '#222',
-      border: '#333',
-      text: '#fff',
-      textSecondary: '#aaa',
-      primary: '#38BDF8',
-    };
-
-    const result = buildWidgetStatsFromSummary(summary, 18000, widgetTheme);
-    expect(result.todayPercent).toBe(50);
-    expect(result.topProject?.name).toBe('DevPulse');
-    expect(result.topLanguage?.name).toBe('TypeScript');
-    expect(result.topLanguage?.percent).toBe(80);
+    expect(payload.todayPercent).toBe(50);
+    expect(payload.topProject?.name).toBe('DevPulse');
+    expect(payload.topLanguage?.name).toBe('TypeScript');
+    expect(payload.dailyTrend).toHaveLength(1);
+    expect(payload.aiPercent).toBe(50);
+    expect(payload.aiLines).toBe(50);
+    expect(payload.primaryGoal?.percent).toBe(75);
+    expect(resolveHeroMetric(payload).value).toBe('75%');
+    expect(
+      resolveHeroMetric({
+        ...payload,
+        config: { ...DEFAULT_WIDGET_CONFIG, primaryMetric: 'ai_percent' },
+      }).value,
+    ).toBe('50%');
   });
 });

@@ -1,8 +1,8 @@
 {
   "name": "devpulse",
-  "main": "expo-router/entry",
   "version": "1.0.4",
   "private": true,
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start --dev-client",
     "android": "expo run:android",

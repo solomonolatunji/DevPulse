@@ -6,7 +6,7 @@ import {
   LeaderboardUser,
 } from '@/interfaces/leaderboard';
 import { useLeaderboard, useUser } from '@/queries';
-import { useLeaderboardStore } from '@/store/useLeaderboardStore';
+import { useLeaderboardStore } from '@/store/leaderboard.store';
 
 interface LeaderboardContextType {
   selectedCountry: string | undefined;

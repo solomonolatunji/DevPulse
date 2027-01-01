@@ -12,12 +12,17 @@ import {
 
 import * as Haptics from 'expo-haptics';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { Typography } from './Typography';
 
 type ButtonVariant =
-  'primary' | 'secondary' | 'ghost' | 'destructive' | 'outline' | 'soft';
+  | 'primary'
+  | 'secondary'
+  | 'ghost'
+  | 'destructive'
+  | 'outline'
+  | 'soft';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends Omit<PressableProps, 'style'> {
@@ -145,17 +150,6 @@ export const Button = ({
         return theme.spacing[6];
       case 'lg':
         return theme.spacing[8];
-    }
-  };
-
-  const getTextSize = () => {
-    switch (size) {
-      case 'sm':
-        return 'caption';
-      case 'md':
-        return 'body';
-      case 'lg':
-        return 'lg';
     }
   };
 

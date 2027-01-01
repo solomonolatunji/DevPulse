@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/react-native';
 import { PostHog } from 'posthog-react-native';
 
-import type { User } from '@/interfaces';
+import type { WakaTimeUser } from '@/interfaces';
 
 import { settingsService } from './settings.service';
 
@@ -13,7 +13,7 @@ type TelemetryConsent = Pick<
   'collectCrashes' | 'collectPerformance' | 'collectAnalytics'
 >;
 
-type TelemetryUser = User['data'];
+type TelemetryUser = WakaTimeUser['data'];
 
 const DEFAULT_CONSENT: TelemetryConsent = {
   collectCrashes: true,

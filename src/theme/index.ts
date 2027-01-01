@@ -1,4 +1,4 @@
-export { useTheme } from '@/hooks/useTheme';
+export { useTheme } from '@/hooks/use-theme';
 export * from './colors';
 export * from './dark';
 export * from './light';

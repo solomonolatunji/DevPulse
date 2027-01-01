@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useRouter } from 'expo-router';
 
-import { wakaService } from '@/api/waka-api';
+import { wakaApi } from '@/api/waka-api';
 import { Avatar, Button, Card, ScreenHeader, Typography } from '@/components';
 import { ACCENT_COLORS } from '@/constants';
 import { useTheme } from '@/hooks';
@@ -81,7 +81,7 @@ export default function SettingsScreen() {
     days.forEach((date) => {
       queryClient.prefetchQuery({
         queryKey: ['durations', format(date, 'yyyy-MM-dd')],
-        queryFn: () => wakaService.getDurations(format(date, 'yyyy-MM-dd')),
+        queryFn: () => wakaApi.getDurations(format(date, 'yyyy-MM-dd')),
         staleTime: 0,
       });
     });
@@ -198,6 +198,12 @@ export default function SettingsScreen() {
             label="Appearance"
             value={`${currentModeLabel} • ${currentAccentName}`}
             onPress={() => router.push('/settings/theme')}
+          />
+          <SettingItem
+            icon="grid"
+            label="Widgets & Live Activity"
+            description="Customize charts, metrics, and live surfaces"
+            onPress={() => router.push('/settings/widgets')}
           />
         </Card>
 

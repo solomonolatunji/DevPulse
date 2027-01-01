@@ -1,3 +1,3 @@
-export * from './useAuthStore';
-export * from './useLeaderboardStore';
-export * from './useOrganizationStore';
+export * from './auth.store';
+export * from './leaderboard.store';
+export * from './organization.store';

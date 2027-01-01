@@ -1,4 +1,4 @@
-export interface User {
+export interface WakaTimeUser {
   data: {
     id: string;
     email: string;

@@ -1,8 +1,8 @@
-import { AuthConfig } from '@/constants/auth';
+import { AUTH_CONFIG } from '@/constants/auth';
 import {
   normalizeTokenResponse,
   parseTokenPayload,
-} from '@/utilities/authToken';
+} from '@/utilities/auth-token';
 import { encodeBase64 } from '@/utilities/base64';
 
 import { createHttpClient, isSuccessfulStatus, textRequest } from './http';
@@ -20,21 +20,21 @@ const formHeaders = {
 };
 const authClient = createHttpClient();
 
-export const AuthService = {
+export const authApi = {
   /**
    * Exchanges an authorization code for an access token.
    */
   exchangeCodeForToken: async (code: string): Promise<TokenResponse> => {
     const response = await textRequest(authClient, {
-      url: AuthConfig.discovery.tokenEndpoint,
+      url: AUTH_CONFIG.discovery.tokenEndpoint,
       method: 'POST',
       headers: formHeaders,
       data: new URLSearchParams({
-        client_id: AuthConfig.clientId,
-        client_secret: AuthConfig.clientSecret,
+        client_id: AUTH_CONFIG.clientId,
+        client_secret: AUTH_CONFIG.clientSecret,
         code,
         grant_type: 'authorization_code',
-        redirect_uri: AuthConfig.redirectUri,
+        redirect_uri: AUTH_CONFIG.redirectUri,
       }).toString(),
     });
 
@@ -56,15 +56,15 @@ export const AuthService = {
    */
   refreshToken: async (refreshToken: string): Promise<TokenResponse> => {
     const response = await textRequest(authClient, {
-      url: AuthConfig.discovery.tokenEndpoint,
+      url: AUTH_CONFIG.discovery.tokenEndpoint,
       method: 'POST',
       headers: formHeaders,
       data: new URLSearchParams({
-        client_id: AuthConfig.clientId,
-        client_secret: AuthConfig.clientSecret,
+        client_id: AUTH_CONFIG.clientId,
+        client_secret: AUTH_CONFIG.clientSecret,
         grant_type: 'refresh_token',
         refresh_token: refreshToken,
-        redirect_uri: AuthConfig.redirectUri,
+        redirect_uri: AUTH_CONFIG.redirectUri,
       }).toString(),
     });
 
@@ -87,7 +87,7 @@ export const AuthService = {
   validateApiKey: async (key: string): Promise<boolean> => {
     try {
       const response = await textRequest(authClient, {
-        url: AuthConfig.discovery.authorizationEndpoint.replace(
+        url: AUTH_CONFIG.discovery.authorizationEndpoint.replace(
           '/oauth/authorize',
           '/api/v1/users/current',
         ),

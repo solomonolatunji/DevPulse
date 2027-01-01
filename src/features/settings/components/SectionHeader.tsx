@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import { Typography } from '@/components/ui/Typography';
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 
 interface SectionHeaderProps {
   title: string;

@@ -11,7 +11,7 @@ import {
   matchFont,
 } from '@shopify/react-native-skia';
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/use-theme';
 import { formatDuration } from '@/utilities/formatters';
 
 import { Card } from '../ui/Card';

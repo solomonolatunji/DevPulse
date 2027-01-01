@@ -8,7 +8,7 @@ import { Feather } from '@react-native-vector-icons/feather/static';
 import { BottomSheet, ListItem, Typography } from '@/components';
 import { useTheme } from '@/hooks';
 import { WakaTimeOrganization } from '@/interfaces/organization';
-import { useOrganizationStore } from '@/store/useOrganizationStore';
+import { useOrganizationStore } from '@/store/organization.store';
 
 export function OrganizationSwitcher() {
   const { theme } = useTheme();
