@@ -1,6 +1,6 @@
 'use no memo';
 
-import { androidNotificationService } from '@/services/android-notification.service';
+import { androidNotificationService } from '@/lib/android-notification.service';
 import { Platform } from 'react-native';
 import { updateAndroidWidget } from '@use-voltra/android-client';
 import { Voltra } from '@use-voltra/ios';

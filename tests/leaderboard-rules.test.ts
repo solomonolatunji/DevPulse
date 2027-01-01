@@ -6,7 +6,7 @@ import {
   isLeaderboardScopeOwnedByCurrentUser,
   shouldHighlightInlineCurrentUser,
   shouldShowStickyCurrentUserRow,
-} from '@/features/leaderboard/rules';
+} from '@leaderboard/utilities/rules';
 
 const createLeaderboardUser = (rank: number, id?: string): LeaderboardUser => ({
   rank,
