@@ -49,4 +49,4 @@ This project is licensed under the GNU Affero General Public License v3.0 - see 
 
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests to us.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the process for submitting pull requests to us.

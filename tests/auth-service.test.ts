@@ -1,9 +1,10 @@
 import type { AxiosResponse } from 'axios';
+import { describe, expect, it } from 'vitest';
 
 import {
   normalizeTokenResponse,
   parseTokenPayload,
-} from '@/utilities/authToken';
+} from '@/utilities/auth-token';
 
 const createResponse = (
   data: string,

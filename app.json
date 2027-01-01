@@ -21,13 +21,17 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#2563EB",
         "foregroundImage": "./assets/images/icon.png",
         "backgroundImage": "./assets/images/icon.png",
         "monochromeImage": "./assets/images/icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.techx.devpulse"
+      "package": "com.techx.devpulse",
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_SLEEP"
+      ]
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
@@ -61,7 +65,7 @@
       "expo-sharing",
       "expo-web-browser",
       [
-        "voltra",
+        "@use-voltra/ios-client",
         {
           "groupIdentifier": "group.com.techx.devpulse",
           "enablePushNotifications": true,
@@ -71,30 +75,36 @@
             {
               "id": "devpulse_widget",
               "displayName": "DevPulse Stats",
-              "description": "Stay updated with DevPulse activities",
+              "description": "Minimal coding metrics, charts, and daily progress",
               "supportedFamilies": [
                 "systemSmall",
                 "systemMedium",
-                "systemLarge"
+                "systemLarge",
+                "accessoryCircular",
+                "accessoryRectangular",
+                "accessoryInline"
               ],
-              "initialStatePath": "./widgets/initial-state.ios.tsx"
+              "initialStatePath": "./widgets/ios/initial-state.ios.tsx"
             }
-          ],
-          "android": {
-            "widgets": [
-              {
-                "id": "devpulse_widget",
-                "name": "DevPulse Widget",
-                "displayName": "DevPulse Stats",
-                "description": "Stay updated with DevPulse activities",
-                "targetCellWidth": 2,
-                "targetCellHeight": 2,
-                "widgetCategory": "home_screen|keyguard",
-                "initialStatePath": "./widgets/initial-state.android.tsx",
-                "previewImage": "./assets/widgets/devpulse-preview.png"
-              }
-            ]
-          }
+          ]
+        }
+      ],
+      [
+        "@use-voltra/android-client",
+        {
+          "enableNotifications": true,
+          "widgets": [
+            {
+              "id": "devpulse_widget",
+              "displayName": "DevPulse Stats",
+              "description": "Minimal coding metrics, charts, and daily progress",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "widgetCategory": "home_screen|keyguard",
+              "initialStatePath": "./widgets/android/initial-state.android.tsx",
+              "previewImage": "./assets/widgets/devpulse-preview.png"
+            }
+          ]
         }
       ],
       [
@@ -113,6 +123,14 @@
           "project": "devpulse-mobile"
         }
       ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "DevPulse reads your daily steps and sleep duration to correlate coding activity with your wellness habits.",
+          "NSHealthUpdateUsageDescription": false
+        }
+      ],
+      "react-native-health-connect",
       "expo-status-bar",
       "@react-native-vector-icons/feather",
       "@react-native-vector-icons/material-design-icons"

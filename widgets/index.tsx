@@ -1,91 +1,66 @@
 'use no memo';
 
-import { androidNotificationService } from '@/services/android-notification.service';
 import { Platform } from 'react-native';
-import { Voltra } from 'voltra';
-import { updateAndroidWidget } from 'voltra/android/client';
+
+import { updateAndroidWidget } from '@use-voltra/android-client';
 import {
   endAllLiveActivities,
   startLiveActivity,
   updateWidget,
-} from 'voltra/client';
-import { DailyStatsWidgetAndroid } from './DailyStatsWidgetAndroid';
-import { DailyStatsWidgetIOS } from './DailyStatsWidgetIOS';
-import { StatsData } from './interface';
+} from '@use-voltra/ios-client';
 
-export { DailyStatsWidgetAndroid, DailyStatsWidgetIOS };
-export type { StatsData };
+import { androidNotificationService } from '@/lib/android-notification.service';
 
-const ACTIVITY_NAME = 'devpulse_stats';
-const WIDGET_ID = 'devpulse_widget';
-const DEEP_LINK = 'devpulse://';
+import { buildAndroidWidgetVariants } from './android/DailyStatsWidgetAndroid';
+import { buildIOSWidgetVariants } from './ios/DailyStatsWidgetIOS';
+import { buildLiveActivityVariantsIOS } from './ios/LiveActivityIOS';
+import {
+  ACTIVITY_NAME,
+  DEEP_LINKS,
+  WIDGET_ID,
+} from './shared/widget.constants';
+import type { WidgetStatsData } from './shared/widget.interface';
 
-export const syncDailyStats = async (stats: StatsData) => {
+export type {
+  WidgetColorStyle,
+  WidgetConfig,
+  WidgetDailyPoint,
+  WidgetGoalSummary,
+  WidgetLanguageItem,
+  WidgetPrimaryMetric,
+  WidgetProjectItem,
+  WidgetStatsData,
+  WidgetThemeColors,
+} from './shared/widget.interface';
+export type StatsData = WidgetStatsData;
+
+export const syncDailyStats = async (stats: WidgetStatsData) => {
   try {
     if (Platform.OS === 'android') {
-      await updateAndroidWidget(WIDGET_ID, [
-        {
-          size: { width: 170, height: 170 },
-          content: <DailyStatsWidgetAndroid stats={stats} />,
-        },
-        {
-          size: { width: 330, height: 170 },
-          content: <DailyStatsWidgetAndroid stats={stats} />,
-        },
-        {
-          size: { width: 330, height: 330 },
-          content: <DailyStatsWidgetAndroid stats={stats} />,
-        },
-      ]);
-      await androidNotificationService.updateStickyNotification(stats);
-    } else {
-      await updateWidget(
-        WIDGET_ID,
-        {
-          systemSmall: <DailyStatsWidgetIOS stats={stats} />,
-          systemMedium: <DailyStatsWidgetIOS stats={stats} />,
-          systemLarge: <DailyStatsWidgetIOS stats={stats} />,
-        },
-        { deepLinkUrl: DEEP_LINK },
-      );
+      await updateAndroidWidget(WIDGET_ID, buildAndroidWidgetVariants(stats));
 
-      try {
-        await endAllLiveActivities();
-      } catch (e) {}
+      if (stats.config?.enableOngoingNotification ?? true) {
+        await androidNotificationService.updateStickyNotification(stats);
+      } else {
+        await androidNotificationService.dismissNotification();
+      }
+      return;
+    }
 
-      const variants = {
-        lockScreen: <DailyStatsWidgetIOS stats={stats} isSimple={true} />,
-        island: {
-          minimal: (
-            <Voltra.Symbol
-              name="chart.bar.fill"
-              size={14}
-              tintColor={stats.theme.primary}
-            />
-          ),
-          compact: {
-            leading: (
-              <Voltra.Symbol
-                name="chart.bar.fill"
-                size={14}
-                tintColor={stats.theme.primary}
-              />
-            ),
-            trailing: (
-              <Voltra.Text style={{ fontSize: 10, color: '#FFFFFF' }}>
-                {stats.todayTotalText}
-              </Voltra.Text>
-            ),
-          },
-          expanded: {
-            center: <DailyStatsWidgetIOS stats={stats} isSimple={true} />,
-          },
-        },
-      };
+    await updateWidget(WIDGET_ID, buildIOSWidgetVariants(stats), {
+      deepLinkUrl: DEEP_LINKS.home,
+    });
 
-      await startLiveActivity(variants, {
+    try {
+      await endAllLiveActivities();
+    } catch {
+      // No active Live Activity to end.
+    }
+
+    if (stats.config?.enableLiveActivity ?? true) {
+      await startLiveActivity(buildLiveActivityVariantsIOS(stats), {
         activityName: ACTIVITY_NAME,
-        deepLinkUrl: DEEP_LINK,
+        deepLinkUrl: DEEP_LINKS.home,
       });
     }
   } catch (error) {

@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest';
+
 import type { LeaderboardUser } from '@/interfaces';
 
 import {
@@ -6,7 +8,7 @@ import {
   isLeaderboardScopeOwnedByCurrentUser,
   shouldHighlightInlineCurrentUser,
   shouldShowStickyCurrentUserRow,
-} from '@/features/leaderboard/rules';
+} from '@leaderboard/utilities/rules';
 
 const createLeaderboardUser = (rank: number, id?: string): LeaderboardUser => ({
   rank,

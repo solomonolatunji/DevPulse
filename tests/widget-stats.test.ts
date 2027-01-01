@@ -1,4 +1,6 @@
-import { calculateDailyAveragePercent } from '@/utilities/widgetStats';
+import { describe, expect, it } from 'vitest';
+
+import { calculateDailyAveragePercent } from '@/utilities/widget-stats';
 
 describe('calculateDailyAveragePercent', () => {
   it('returns 0 when the daily average is zero or below', () => {

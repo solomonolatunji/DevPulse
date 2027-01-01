@@ -4,10 +4,28 @@
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "strict": true,
-    "types": ["jest", "node"],
+    "types": ["node"],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"],
+      "@assets/*": ["./assets/*"],
+      "@widgets": ["./widgets/index.tsx"],
+      "@widgets/*": ["./widgets/*"],
+      "@auth/*": ["./src/features/auth/*"],
+      "@dashboard/*": ["./src/features/dashboard/*"],
+      "@devs/*": ["./src/features/devs/*"],
+      "@goals/*": ["./src/features/goals/*"],
+      "@leaderboard/*": ["./src/features/leaderboard/*"],
+      "@projects/*": ["./src/features/projects/*"],
+      "@settings/*": ["./src/features/settings/*"],
+      "@stats/*": ["./src/features/stats/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "src/interfaces/**/*.d.ts"
+  ],
+  "exclude": ["node_modules"]
 }
